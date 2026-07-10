@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethera Labs | Ambient Intelligence & Passive Clinical Insights</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            900: '#115e59',
+                            dark: '#030712',
+                            card: '#0f172a',
+                            border: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        /* Custom Glowing effects */
+        .glow-emerald {
+            box-shadow: 0 0 40px -5px rgba(20, 184, 166, 0.15);
+        }
+        .glow-radar {
+            animation: radar-pulse 3s infinite linear;
+        }
+        @keyframes radar-pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        /* Continuous wave animation for passive vital lines */
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .wave-line {
+            animation: wave 12s linear infinite;
+        }
+    </style>
+</head>
+<body class="selection:bg-brand-500 selection:text-brand-dark antialiased">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 w-full z-50 bg-brand-dark/80 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-brand-500/20">
+                    <i data-lucide="activity" class="w-6 h-6 text-brand-dark stroke-[2.5]"></i>
+                </div>
+                <span class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-neutral-200 to-brand-500 bg-clip-text text-transparent">Aethera Labs</span>
+            </div>
+            
+            <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-neutral-400">
+                <a href="#challenge" class="hover:text-white transition-colors">The Challenge</a>
+                <a href="#technology" class="hover:text-white transition-colors">Technology</a>
+                <a href="#making" class="hover:text-white transition-colors">The Making</a>
+                <a href="#simulator" class="hover:text-white transition-colors">Interactive Demo</a>
+                <a href="#collaborators" class="hover:text-white transition-colors">Collaborations</a>
+                <a href="#careers" class="hover:text-white transition-colors">Careers</a>
+                <a href="#api" class="hover:text-white transition-colors">Developers</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-4">
+                <button onclick="openBookingModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-emerald-600 text-brand-dark font-bold hover:scale-[1.02] transition-transform text-sm shadow-md shadow-brand-500/10">
+                    Book a Demo
+                </button>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-btn" class="lg:hidden p-2 text-neutral-400 hover:text-white" aria-label="Toggle Menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden absolute top-20 left-0 w-full bg-brand-dark/95 border-b border-brand-border py-6 px-6 flex flex-col gap-4">
+            <a href="#challenge" class="text-neutral-400 hover:text-white text-lg py-2">The Challenge</a>
+            <a href="#technology" class="text-neutral-400 hover:text-white text-lg py-2">Technology</a>
+            <a href="#making" class="text-neutral-400 hover:text-white text-lg py-2">The Making</a>
+            <a href="#simulator" class="text-neutral-400 hover:text-white text-lg py-2">Interactive Demo</a>
+            <a href="#collaborators" class="text-neutral-400 hover:text-white text-lg py-2">Collaborations</a>
+            <a href="#careers" class="text-neutral-400 hover:text-white text-lg py-2">Careers</a>
+            <a href="#api" class="text-neutral-400 hover:text-white text-lg py-2">Developers</a>
+            <a href="#pricing" class="text-neutral-400 hover:text-white text-lg py-2">Pricing</a>
+            <hr class="border-brand-border">
+            <button onclick="openBookingModal(); document.getElementById('mobile-menu').classList.add('hidden');" class="px-5 py-3 rounded-xl bg-brand-500 text-brand-dark font-bold text-center w-full">
+                Book a Demo
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-36 pb-24 overflow-hidden min-h-screen flex items-center">
+        <!-- Ambient Radial Lights -->
+        <div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-[450px] h-[450px] bg-emerald-600/5 rounded-full blur-[150px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Left: Hero Text -->
+            <div class="lg:col-span-7 flex flex-col gap-6 text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-500 text-xs font-semibold w-fit">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-ping"></span>
+                    Announcing: Aetherics Predictive Fall Safety Framework
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                    Predicting Falls <br>
+                    <span class="bg-gradient-to-r from-brand-500 via-emerald-400 to-teal-200 bg-clip-text text-transparent">Before Impact Occurs.</span>
+                </h1>
+                <p class="text-neutral-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+                    Aethera Labs designs and constructs camera-free, passive ambient intelligence setups. Our flagship framework, **Aetherics**, utilizes edge-level multi-sensor fusion arrays to continuously calibrate to physical baselines, track biometric cycles, and predict instability before a fall takes place.
+                </p>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mt-4">
+                    <button onclick="openBookingModal()" class="px-8 py-4 rounded-xl bg-gradient-to-r from-brand-500 to-emerald-600 text-brand-dark font-bold text-center hover:shadow-lg hover:shadow-brand-500/20 transition-all">
+                        Book a Live Walkthrough
+                    </button>
+                    <a href="#simulator" class="px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium text-center transition-all flex items-center justify-center gap-2">
+                        Inspect Telemetry Demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <!-- Trust Points -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-brand-border mt-6">
+                    <div>
+                        <div class="text-2xl font-bold text-white">100%</div>
+                        <div class="text-xs text-neutral-500">Camera-Free Privacy</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-white">&lt;500ms</div>
+                        <div class="text-xs text-neutral-500">Edge Decision Latency</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-white">0%</div>
+                        <div class="text-xs text-neutral-500">Wearable Device Burden</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Interactive Live Visualizer Shield -->
+            <div class="lg:col-span-5 relative">
+                <div class="relative w-full aspect-square max-w-[450px] mx-auto rounded-3xl bg-brand-card/60 border border-brand-border p-6 flex flex-col justify-between overflow-hidden glow-emerald">
+                    <!-- Sensor Wave Overlay -->
+                    <div class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#14b8a6_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                    
+                    <div class="flex items-center justify-between z-10">
+                        <span class="text-xs font-bold text-brand-500 uppercase tracking-widest flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span> Node Active State
+                        </span>
+                        <div class="px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-[10px] text-brand-500 font-mono">
+                            AETH-NODE-MVP1
+                        </div>
+                    </div>
+
+                    <!-- Ambient radar sweep visualization -->
+                    <div class="my-auto flex items-center justify-center relative py-12">
+                        <div class="w-48 h-48 rounded-full border border-brand-500/15 flex items-center justify-center relative">
+                            <div class="w-36 h-36 rounded-full border border-brand-500/20 flex items-center justify-center">
+                                <div class="w-24 h-24 rounded-full border border-brand-500/30 flex items-center justify-center">
+                                    <div class="w-3 h-3 rounded-full bg-brand-500 shadow-lg shadow-brand-500/80"></div>
+                                </div>
+                            </div>
+                            <div class="absolute w-full h-full rounded-full border-t border-brand-500/40 glow-radar"></div>
+                        </div>
+                        <div class="absolute top-1/2 left-1/3 transform -translate-y-1/2 flex flex-col items-center gap-1">
+                            <div class="px-2 py-0.5 rounded bg-brand-dark text-[10px] border border-white/10 font-mono text-neutral-300">
+                                Continuous Sweep
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-dark/80 rounded-xl p-3 border border-brand-border z-10 font-mono text-xs text-neutral-400 flex flex-col gap-1">
+                        <div class="flex justify-between">
+                            <span>Platform:</span>
+                            <span class="text-emerald-400 font-bold">Aetherics v1.0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Respiratory Wave:</span>
+                            <span class="text-white">Continuous (FMCW)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Privacy Mode:</span>
+                            <span class="text-teal-400 font-bold">Absolute</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Friction Gap & The Problem -->
+    <section id="challenge" class="py-24 bg-brand-card/30 border-y border-brand-border relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center flex flex-col gap-4 mb-16">
+                <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">The Safety Paradigm</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Why Conventional Devices Fall Short</h2>
+                <p class="text-neutral-400">
+                    Older solutions force families and clinics to make an compromises between active compliance constraints and privacy boundaries.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-brand-card border border-brand-border p-8 rounded-2xl flex flex-col gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Delayed Incident Reaction</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">
+                        Conventional devices alert *after* impact has occurred. Prolonged recovery times and unrecognized lie-times cause compounding injury, muscle breakdown, and massive anxiety.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-brand-card border border-brand-border p-8 rounded-2xl flex flex-col gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-400">
+                        <i data-lucide="battery-charging" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Wearable Fatigue</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">
+                        Smartwatches, necklaces, and pendants only protect if they are charged, worn, and active. Users living with cognitive conditions or dexterity issues frequently resist or forget physical straps.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-brand-card border border-brand-border p-8 rounded-2xl flex flex-col gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400">
+                        <i data-lucide="eye-off" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Privacy Discomfort</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">
+                        Monitoring private, highly sensitive rooms (bedrooms, bathrooms, transition paths) with standard camera arrays produces immense psychological discomfort, surveillance anxiety, and continuous security risks.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Multi-Sensor Hardware Fusion Section -->
+    <section id="technology" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center flex flex-col gap-4 mb-20">
+                <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">Hardware & Embedded Science</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Our Edge Hardware Fusion Array</h2>
+                <p class="text-neutral-400">
+                    Aethera Labs integrates commercial evaluation modules into custom edge routing processors. No camera feeds. Absolute tracking precision.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Sensor 1 -->
+                <div class="bg-brand-card border border-brand-border rounded-2xl p-8 flex flex-col justify-between hover:border-brand-500/30 transition-all group">
+                    <div class="flex flex-col gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-500 group-hover:bg-brand-500/20 transition-all">
+                            <i data-lucide="radar" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">60GHz mmWave Radar</h3>
+                        <p class="text-xs text-brand-500 font-mono">TI IWR6843ISK Evaluation Board</p>
+                        <p class="text-neutral-400 text-sm leading-relaxed">
+                            Maps dense spatial coordinates. Measures skeletal layout vectors, posture inclination, and sub-millimeter thoracic motions (isolated respiration and chest wall displacement signatures).
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-brand-border mt-8 flex justify-between items-center text-xs font-mono text-neutral-500">
+                        <span>RF Channel Pipeline</span>
+                        <span class="text-emerald-400 font-bold">Active</span>
+                    </div>
+                </div>
+
+                <!-- Sensor 2 -->
+                <div class="bg-brand-card border border-brand-border rounded-2xl p-8 flex flex-col justify-between hover:border-brand-500/30 transition-all group">
+                    <div class="flex flex-col gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-500 group-hover:bg-brand-500/20 transition-all">
+                            <i data-lucide="thermometer" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Far-IR Thermal Grid</h3>
+                        <p class="text-xs text-brand-500 font-mono">Melexis MLX90640 (32x24 Grid)</p>
+                        <p class="text-neutral-400 text-sm leading-relaxed">
+                            Interprets surface-level thermal emissions. Builds virtual perimeter margins, bedroom transitions, and delivers precise body surface temperature profiles without revealing identity details.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-brand-border mt-8 flex justify-between items-center text-xs font-mono text-neutral-500">
+                        <span>Far-IR Thermal Grid</span>
+                        <span class="text-emerald-400 font-bold">Active</span>
+                    </div>
+                </div>
+
+                <!-- Sensor 3 -->
+                <div class="bg-brand-card border border-brand-border rounded-2xl p-8 flex flex-col justify-between hover:border-brand-500/30 transition-all group">
+                    <div class="flex flex-col gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-500 group-hover:bg-brand-500/20 transition-all">
+                            <i data-lucide="mic" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">MEMS Digital Microphone</h3>
+                        <p class="text-xs text-brand-500 font-mono">STMicroelectronics MP34DT05 (x2)</p>
+                        <p class="text-neutral-400 text-sm leading-relaxed">
+                            Dual-channel microphonic array tuned to acoustic impacts and structural resonance. Isolates and logs patterns like respiratory cough counts and localized vocal distress markers.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-brand-border mt-8 flex justify-between items-center text-xs font-mono text-neutral-500">
+                        <span>Acoustic Audio Pipeline</span>
+                        <span class="text-emerald-400 font-bold">Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Making & Prototype Process -->
+    <section id="making" class="py-24 bg-brand-card/40 border-y border-brand-border relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left: Interactive Schematic Blueprints -->
+                <div class="lg:col-span-6 flex flex-col gap-6">
+                    <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">The Making of Aetherics</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                        Inside the Prototype: <br><span class="bg-gradient-to-r from-teal-400 to-emerald-500 bg-clip-text text-transparent">Hardware Assembly & Wiring</span>
+                    </h2>
+                    <p class="text-neutral-400 text-sm leading-relaxed">
+                        To prove our sensor-fusion model during Round 1 without complex enclosures, we build directly on open perfboard structures. We coordinate dual ESP32-S3 computational nodes to handle radar chirps, Far-IR arrays, and structural acoustics locally at the edge.
+                    </p>
+
+                    <!-- Interactive Blueprint Selector Tabs -->
+                    <div class="grid grid-cols-3 gap-2 p-1 bg-brand-dark/80 rounded-xl border border-brand-border">
+                        <button onclick="switchBlueprintTab('blueprint-esp')" id="btn-blueprint-esp" class="tab-btn py-2.5 rounded-lg font-mono text-xs font-bold transition-all bg-brand-500 text-brand-dark">
+                            ESP32-S3 Setup
+                        </button>
+                        <button onclick="switchBlueprintTab('blueprint-radar')" id="btn-blueprint-radar" class="tab-btn py-2.5 rounded-lg font-mono text-xs font-bold transition-all text-neutral-400 hover:text-white">
+                            TI Radar Bus
+                        </button>
+                        <button onclick="switchBlueprintTab('blueprint-mems')" id="btn-blueprint-mems" class="tab-btn py-2.5 rounded-lg font-mono text-xs font-bold transition-all text-neutral-400 hover:text-white">
+                            MEMS Mic Array
+                        </button>
+                    </div>
+
+                    <!-- Schematic Detail Area -->
+                    <div id="blueprint-esp" class="blueprint-content p-6 rounded-2xl bg-brand-dark border border-brand-border flex flex-col gap-4">
+                        <div class="flex justify-between items-center border-b border-brand-border pb-3">
+                            <span class="text-xs font-mono font-bold text-brand-500">SCHEMATIC COMPONENT [01/03]</span>
+                            <span class="text-[10px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-mono">ESP32-S3-DevKitC</span>
+                        </div>
+                        <ul class="flex flex-col gap-3 text-xs text-neutral-300 font-mono">
+                            <li class="flex items-start gap-2.5"><span class="text-brand-500">▶</span> Dual ESP32-S3 processors used for redundant processing (1 active node handles sampling, 1 hot-standby handles network buffering).</li>
+                            <li class="flex items-start gap-2.5"><span class="text-brand-500">▶</span> Edge models run raw point-cloud clustering metrics directly on the low-power Tensilica cores.</li>
+                            <li class="flex items-start gap-2.5"><span class="text-brand-500">▶</span> Built-in Wi-Fi establishes low-overhead, TLS-secured connections straight to AWS IoT Core endpoints.</li>
+                        </ul>
+                    </div>
+
+                    <div id="blueprint-radar" class="blueprint-content hidden p-6 rounded-2xl bg-brand-dark border border-brand-border flex flex-col gap-4">
+                        <div class="flex justify-between items-center border-b border-brand-border pb-3">
+                            <span class="text-xs font-mono font-bold text-brand-500">SCHEMATIC COMPONENT [02/03]</span>
+                            <span class="text-[10px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-mono">TI IWR6843ISK Driver</span>
+                        </div>
+                        <ul class="flex flex-col gap-3 text-xs text-neutral-300 font-mono">
+                            <li class="flex items-start gap-2.5"><span class="text-brand-500">▶</span> Transmits chirps in the 60GHz-64GHz band, avoiding typical room interference.</li>
+                            <li class="flex items-start gap-2.5"><span class="text-brand-500">▶</span> Wired directly to the micro-controller via high-speed UART pins to pipe raw point cloud values.</li>
+                            <li class="flex items-start gap-2.5"><span class="text-brand-500">▶</span> Generates dense coordinates identifying postural lean index, center-of-gravity displacement, and chest wall expansion.</li>
+                        </ul>
+                    </div>
+
+                    <div id="blueprint-mems" class="blueprint-content hidden p-6 rounded-2xl bg-brand-dark border border-brand-border flex flex-col gap-4">
+                        <div class="flex justify-between items-center border-b border-brand-border pb-3">
+                            <span class="text-xs font-mono font-bold text-brand-500">SCHEMATIC COMPONENT [03/03]</span>
+                            <span class="text-[10px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-mono">Dual MP34DT05 Wiring</span>
+                        </div>
+                        <ul class="flex flex-col gap-3 text-xs text-neutral-300 font-mono">
+                            <li class="flex items-start gap-2.5"><span class="text-brand-500">▶</span> Minimum 2 mic modules wired to build standard stereo differential audio pipelines.</li>
+                            <li class="flex items-start gap-2.5"><span class="text-brand-500">▶</span> Low-level I2S sampling pipes raw acoustic resonance straight to local noise-filtering threads.</li>
+                            <li class="flex items-start gap-2.5"><span class="text-brand-500">▶</span> Local filters discard high frequencies, leaving only specific structural fall resonance parameters.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right: Visual Schematic Drawing (SVG Mockup) -->
+                <div class="lg:col-span-6 relative">
+                    <div class="border border-brand-border rounded-3xl bg-brand-dark/60 p-6 flex flex-col gap-4 shadow-xl relative overflow-hidden">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-mono text-neutral-400">BOARD BLUEPRINT DESIGN</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-pulse"></span>
+                        </div>
+                        
+                        <!-- Blueprint Drawing Canvas/SVG -->
+                        <div class="bg-brand-dark border border-brand-border aspect-[4/3] rounded-2xl p-4 flex items-center justify-center relative">
+                            <!-- Overlay blueprint lines -->
+                            <div class="absolute inset-0 opacity-[0.05] bg-[linear-gradient(to_right,#14b8a6_1px,transparent_1px),linear-gradient(to_bottom,#14b8a6_1px,transparent_1px)] [background-size:24px_24px]"></div>
+                            
+                            <svg class="w-full h-full max-h-[280px]" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- ESP32 outline -->
+                                <rect x="40" y="50" width="100" height="200" rx="4" stroke="#14b8a6" stroke-width="2" stroke-dasharray="4 4" fill="#0f172a" fill-opacity="0.8"/>
+                                <text x="90" y="150" fill="#14b8a6" font-family="monospace" font-size="10" text-anchor="middle">ESP32-S3</text>
+                                
+                                <!-- TI Board Outline -->
+                                <rect x="220" y="50" width="140" height="110" rx="4" stroke="#14b8a6" stroke-width="2" fill="#0f172a" fill-opacity="0.8"/>
+                                <text x="290" y="105" fill="#14b8a6" font-family="monospace" font-size="10" text-anchor="middle">TI IWR6843ISK</text>
+                                
+                                <!-- MEMS Mic 1 Outline -->
+                                <circle cx="250" cy="210" r="16" stroke="#14b8a6" stroke-width="2" fill="#0f172a" fill-opacity="0.8"/>
+                                <text x="250" y="213" fill="#14b8a6" font-family="monospace" font-size="7" text-anchor="middle">MIC_L</text>
+                                
+                                <!-- MEMS Mic 2 Outline -->
+                                <circle cx="330" cy="210" r="16" stroke="#14b8a6" stroke-width="2" fill="#0f172a" fill-opacity="0.8"/>
+                                <text x="330" y="213" fill="#14b8a6" font-family="monospace" font-size="7" text-anchor="middle">MIC_R</text>
+
+                                <!-- Interconnecting bus traces -->
+                                <path d="M140,110 L220,110" stroke="#14b8a6" stroke-width="1.5"/>
+                                <circle cx="180" cy="110" r="3" fill="#14b8a6"/>
+                                <path d="M140,190 L250,194" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="2 2"/>
+                                <path d="M140,210 L314,210" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="2 2"/>
+                            </svg>
+                        </div>
+
+                        <div class="text-[10px] font-mono text-neutral-500 text-center">
+                            Aetherics Proto Array Layout — Interactive schematic design and pin mappings are actively logged inside the API spec documentation.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE INTERACTIVE SIMULATOR (VITAL FOR DEMOING) -->
+    <section id="simulator" class="py-24 relative overflow-hidden">
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-500/5 rounded-full blur-[160px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="max-w-3xl mx-auto text-center flex flex-col gap-4 mb-16">
+                <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">Interactive Demonstration</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Edge-AI Simulator & Calibration Console</h2>
+                <p class="text-neutral-400">
+                    Interact directly with an Aethera Node. Set patient parameters, toggle modules to test fallback stability, and trigger predictive alerts to view generated telemetric payloads.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Simulator Configuration Panel -->
+                <div class="lg:col-span-5 bg-brand-card border border-brand-border rounded-2xl p-6 flex flex-col gap-8">
+                    <!-- Unit 1: BMI Calibration -->
+                    <div>
+                        <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <i data-lucide="user-check" class="w-4 h-4 text-brand-500"></i> Patient Calibration (BMI-Based)
+                        </h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-neutral-400 mb-1.5">Height (cm)</label>
+                                <input type="number" id="cal-height" value="172" min="100" max="250" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-neutral-400 mb-1.5">Weight (kg)</label>
+                                <input type="number" id="cal-weight" value="74" min="30" max="200" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 rounded-xl bg-brand-dark/60 border border-brand-border flex items-center justify-between">
+                            <span class="text-xs text-neutral-400">Calibration Profile</span>
+                            <div class="text-right">
+                                <span id="cal-bmi-label" class="text-sm font-bold text-brand-500">BMI: 25.0</span>
+                                <span id="cal-multiplier-label" class="block text-[10px] text-neutral-500 font-mono">Multiplier: 1.12x</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 2: Hardware Feature Toggles -->
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                <i data-lucide="sliders" class="w-4 h-4 text-brand-500"></i> Admin Feature Toggles
+                            </h3>
+                            <button id="reset-toggles-btn" class="text-xs text-neutral-400 hover:text-brand-500 transition-colors flex items-center gap-1">
+                                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Reset
+                            </button>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <!-- Toggle mmWave Radar -->
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-brand-dark/60 border border-brand-border">
+                                <div>
+                                    <span class="text-sm font-bold block text-white">mmWave Radar Node</span>
+                                    <span class="text-[10px] text-neutral-500 font-mono">TI IWR6843ISK Driver</span>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="toggle-radar" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-brand-border rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-neutral-300 after:border-neutral-300 after:border after:rounded-full after:height-5 after:width-5 after:transition-all peer-checked:bg-brand-500 peer-checked:after:bg-brand-dark"></div>
+                                </label>
+                            </div>
+                            <!-- Toggle Thermal Sensor -->
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-brand-dark/60 border border-brand-border">
+                                <div>
+                                    <span class="text-sm font-bold block text-white">Thermal Grid Monitor</span>
+                                    <span class="text-[10px] text-neutral-500 font-mono">Melexis MLX90640 Parsing</span>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="toggle-thermal" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-brand-border rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-neutral-300 after:border-neutral-300 after:border after:rounded-full after:height-5 after:width-5 after:transition-all peer-checked:bg-brand-500 peer-checked:after:bg-brand-dark"></div>
+                                </label>
+                            </div>
+                            <!-- Toggle Microphone Sensor -->
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-brand-dark/60 border border-brand-border">
+                                <div>
+                                    <span class="text-sm font-bold block text-white">MEMS Microphone Array</span>
+                                    <span class="text-[10px] text-neutral-500 font-mono">MP34DT05 Audio Thread</span>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="toggle-microphone" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-brand-border rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-neutral-300 after:border-neutral-300 after:border after:rounded-full after:height-5 after:width-5 after:transition-all peer-checked:bg-brand-500 peer-checked:after:bg-brand-dark"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 3: Simulation Events -->
+                    <div>
+                        <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <i data-lucide="play" class="w-4 h-4 text-brand-500"></i> Event Trigger Simulator
+                        </h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button id="sim-normal" class="p-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-xl text-xs font-bold transition-all text-center">
+                                Normal Vitals
+                            </button>
+                            <button id="sim-dangling" class="p-3 bg-brand-500/10 hover:bg-brand-500/20 border border-brand-500/20 text-brand-500 rounded-xl text-xs font-bold transition-all text-center">
+                                Bed-Exit (Dangling)
+                            </button>
+                            <button id="sim-predictive" class="p-3 bg-teal-500/10 hover:bg-teal-500/20 border border-teal-500/20 text-teal-300 rounded-xl text-xs font-bold transition-all text-center">
+                                Fall (Predictive)
+                            </button>
+                            <button id="sim-cough" class="p-3 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 text-indigo-300 rounded-xl text-xs font-bold transition-all text-center">
+                                Sound Class: Cough
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Simulated Cloud Display Console -->
+                <div class="lg:col-span-7 flex flex-col gap-6">
+                    <!-- Console Frame -->
+                    <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden flex flex-col h-full shadow-2xl">
+                        <!-- Head -->
+                        <div class="bg-brand-dark border-b border-brand-border px-5 py-4 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                <span class="text-xs text-neutral-400 font-mono ml-2">Aethera Cloud WebSocket Dashboard</span>
+                            </div>
+                            <span id="active-protocol-badge" class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono text-[10px] uppercase font-bold border border-emerald-500/20">
+                                WebSockets Connected
+                            </span>
+                        </div>
+
+                        <!-- Panel Contents -->
+                        <div class="p-6 flex-1 flex flex-col gap-6 bg-brand-dark/20">
+                            <!-- Visual Output Feed -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                <div class="bg-brand-dark border border-brand-border p-4 rounded-xl text-center">
+                                    <span class="block text-xs text-neutral-500 mb-1">Heart Rate</span>
+                                    <span id="display-hr" class="text-2xl font-black text-white">71 <span class="text-xs font-normal text-neutral-400">BPM</span></span>
+                                </div>
+                                <div class="bg-brand-dark border border-brand-border p-4 rounded-xl text-center">
+                                    <span class="block text-xs text-neutral-500 mb-1">Resp. Rate</span>
+                                    <span id="display-rr" class="text-2xl font-black text-white">14.8 <span class="text-xs font-normal text-neutral-400">BPM</span></span>
+                                </div>
+                                <div class="bg-brand-dark border border-brand-border p-4 rounded-xl text-center">
+                                    <span class="block text-xs text-neutral-500 mb-1">Thermal Temp</span>
+                                    <span id="display-temp" class="text-2xl font-black text-white">36.6 <span class="text-xs font-normal text-neutral-400">°C</span></span>
+                                </div>
+                                <div class="bg-brand-dark border border-brand-border p-4 rounded-xl text-center">
+                                    <span class="block text-xs text-neutral-500 mb-1">Active Status</span>
+                                    <span id="display-status" class="text-sm font-black text-emerald-400 block mt-1.5 truncate">Active</span>
+                                </div>
+                            </div>
+
+                            <!-- Payload Preview -->
+                            <div class="flex-1 flex flex-col gap-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-bold text-neutral-400 uppercase tracking-wider">WebSocket Real-Time Payload (JSON)</span>
+                                    <span id="payload-type-label" class="text-[10px] font-mono text-brand-500">EVENT: telemetry.vitals.daily</span>
+                                </div>
+                                <div class="bg-brand-dark border border-brand-border rounded-xl p-4 font-mono text-[11px] overflow-x-auto min-h-[180px] max-h-[300px] text-teal-400">
+                                    <pre id="payload-console">Loading initial payload...</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collaborators & Call for Collaboration -->
+    <section id="collaborators" class="py-24 bg-brand-card/30 border-y border-brand-border">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center flex flex-col gap-4 mb-16">
+                <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">Working with Pioneers</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Our Research Collaborators</h2>
+                <p class="text-neutral-400">
+                    Aethera Labs co-develops predictive models alongside world-class academic institutions, research hospitals, and independent living laboratories.
+                </p>
+            </div>
+
+            <!-- Interactive Collaborator Logos & Details -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 items-center justify-center text-center opacity-80 mb-16">
+                <div class="p-6 rounded-2xl bg-brand-dark border border-brand-border flex flex-col items-center gap-2 hover:border-brand-500/30 transition-all">
+                    <i data-lucide="graduation-cap" class="w-10 h-10 text-brand-500"></i>
+                    <span class="text-sm font-bold text-white">London Digital Health Hub</span>
+                </div>
+                <div class="p-6 rounded-2xl bg-brand-dark border border-brand-border flex flex-col items-center gap-2 hover:border-brand-500/30 transition-all">
+                    <i data-lucide="shield-alert" class="w-10 h-10 text-brand-500"></i>
+                    <span class="text-sm font-bold text-white">NHS Innovate Trust</span>
+                </div>
+                <div class="p-6 rounded-2xl bg-brand-dark border border-brand-border flex flex-col items-center gap-2 hover:border-brand-500/30 transition-all">
+                    <i data-lucide="building" class="w-10 h-10 text-brand-500"></i>
+                    <span class="text-sm font-bold text-white">St. Jude Care Alliance</span>
+                </div>
+                <div class="p-6 rounded-2xl bg-brand-dark border border-brand-border flex flex-col items-center gap-2 hover:border-brand-500/30 transition-all">
+                    <i data-lucide="cpu" class="w-10 h-10 text-brand-500"></i>
+                    <span class="text-sm font-bold text-white">Silicon Micro-Sensor Lab</span>
+                </div>
+            </div>
+
+            <!-- Call For Collaboration Widget -->
+            <div class="max-w-4xl mx-auto bg-gradient-to-br from-brand-card to-brand-dark border border-brand-border p-8 sm:p-12 rounded-3xl glow-emerald relative overflow-hidden">
+                <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl"></div>
+                
+                <div id="collab-form-container">
+                    <div class="max-w-2xl flex flex-col gap-4">
+                        <span class="text-xs font-mono font-bold text-brand-500 uppercase tracking-widest flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span> Request Joint Clinical Pilot
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Call for Co-Development & Field Trials</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                            We are currently seeking additional clinical trial nodes, academic research teams, and telemetry system integrators. If your institution is interested in piloting Aetherics nodes, submit your details to connect with our scientific team.
+                        </p>
+                    </div>
+
+                    <form id="collab-form" onsubmit="handleCollabSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Contact Name</label>
+                            <input type="text" required id="collab-name" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors" placeholder="Dr. Sarah Jenkins">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Organization / Clinic</label>
+                            <input type="text" required id="collab-org" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors" placeholder="University Medical Center">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Email Address</label>
+                            <input type="email" required id="collab-email" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors" placeholder="sarah.j@umc-research.org">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Collaboration Focus</label>
+                            <select id="collab-focus" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors">
+                                <option value="clinical">Clinical Trials & Patient Compliance Studies</option>
+                                <option value="hardware">Hardware Integration & Sensor Calibration</option>
+                                <option value="academic">Academic / Signal Processing Research</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs text-neutral-400 mb-1.5">Brief Message</label>
+                            <textarea id="collab-message" required rows="3" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors" placeholder="Outline of pilot scope or research integration intent..."></textarea>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-brand-500 to-emerald-600 rounded-xl text-brand-dark font-extrabold hover:scale-[1.01] transition-transform shadow-lg shadow-brand-500/20 text-sm">
+                                Submit Collaboration Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Collaboration Success State (inline) -->
+                <div id="collab-success" class="hidden flex flex-col items-center text-center py-6 gap-4">
+                    <div class="w-16 h-16 rounded-full bg-emerald-500/10 border-2 border-emerald-500 flex items-center justify-center text-emerald-400">
+                        <i data-lucide="check" class="w-10 h-10 stroke-[3]"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">Collaboration Inquiry Sent</h3>
+                    <p class="text-neutral-400 text-sm max-w-xl">
+                        Thank you for reaching out, <span id="collab-success-name" class="text-brand-500 font-bold"></span>! Our medical integration and R&D team will review your scope with <span id="collab-success-org" class="text-brand-500 font-bold"></span> and follow up within 3-4 working days.
+                    </p>
+                    <button onclick="resetCollabForm()" class="px-6 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold border border-white/10 text-xs transition-all mt-2">
+                        Send Another Inquiry
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers & Open Vacancies -->
+    <section id="careers" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center flex flex-col gap-4 mb-16">
+                <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">Build the Future of Health Technology</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Careers at Aethera Labs</h2>
+                <p class="text-neutral-400">
+                    Join our small, highly focused team of embedded developers, clinical data engineers, and hardware architects solving major silver economy problems.
+                </p>
+            </div>
+
+            <!-- Jobs Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-12">
+                <!-- Job Card 1 -->
+                <div class="bg-brand-card border border-brand-border p-6 rounded-2xl flex flex-col justify-between hover:border-brand-500/20 transition-all">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded bg-brand-500/10 text-brand-500 border border-brand-500/20 text-[10px] font-mono">Full-Time</span>
+                            <span class="px-2 py-0.5 rounded bg-teal-500/10 text-teal-400 border border-teal-500/20 text-[10px] font-mono">Remote / London</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Embedded Systems & Firmware Engineer</h3>
+                        <p class="text-neutral-400 text-xs leading-relaxed mb-4">
+                            Optimize core C++ structures for local sensor fusion on the ESP32-S3 DevKitC. Coordinate DMA channels, fast FFT frequency filtering, and raw I2S pipelines.
+                        </p>
+                    </div>
+                    <button onclick="openApplyModal('Embedded Systems & Firmware Engineer')" class="w-full mt-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-white font-bold transition-all">
+                        Apply for Role
+                    </button>
+                </div>
+
+                <!-- Job Card 2 -->
+                <div class="bg-brand-card border border-brand-border p-6 rounded-2xl flex flex-col justify-between hover:border-brand-500/20 transition-all">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded bg-brand-500/10 text-brand-500 border border-brand-500/20 text-[10px] font-mono">Full-Time</span>
+                            <span class="px-2 py-0.5 rounded bg-teal-500/10 text-teal-400 border border-teal-500/20 text-[10px] font-mono">Hybrid / London</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Edge AI & Signal Processing Fellow</h3>
+                        <p class="text-neutral-400 text-xs leading-relaxed mb-4">
+                            Maintain and upgrade micro-algorithms parsing skeletal point clouds and thermal grid indices. Drive our `alert.fall.predictive` metrics toward higher confidence parameters.
+                        </p>
+                    </div>
+                    <button onclick="openApplyModal('Edge AI & Signal Processing Fellow')" class="w-full mt-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-white font-bold transition-all">
+                        Apply for Role
+                    </button>
+                </div>
+
+                <!-- Job Card 3 -->
+                <div class="bg-brand-card border border-brand-border p-6 rounded-2xl flex flex-col justify-between hover:border-brand-500/20 transition-all">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded bg-brand-500/10 text-brand-500 border border-brand-500/20 text-[10px] font-mono">Full-Time</span>
+                            <span class="px-2 py-0.5 rounded bg-teal-500/10 text-teal-400 border border-teal-500/20 text-[10px] font-mono">Remote</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">FastAPI Backend Developer</h3>
+                        <p class="text-neutral-400 text-xs leading-relaxed mb-4">
+                            Deploy high-performance REST and WebSocket streaming APIs in Python. Connect local MQTT buffers into secure Amazon Web Services pipelines.
+                        </p>
+                    </div>
+                    <button onclick="openApplyModal('FastAPI Backend Developer')" class="w-full mt-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-white font-bold transition-all">
+                        Apply for Role
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center text-xs text-neutral-500">
+                Don't see your specific role? Feel free to reach out with speculative portfolios at <a href="mailto:careers@aetheralabs.com" class="text-brand-500 underline">careers@aetheralabs.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEVELOPERS: SWAGGER & API-FIRST INTERFACE -->
+    <section id="api" class="py-24 bg-brand-card/30 border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Area -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">Built for Engineers</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">Decoupled API-First Architecture</h2>
+                    <p class="text-neutral-400 text-sm">
+                        The entire Aethera ecosystem is built on robust Python FastAPI layers. Connect and stream live ambient updates directly into custom apps, health dashboards, or institutional systems.
+                    </p>
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-3 text-neutral-300 text-xs">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            <span>Interactive Swagger docs served live at <code class="bg-brand-dark px-1.5 py-0.5 rounded border border-white/10 font-mono text-xs text-brand-500">/docs</code></span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-300 text-xs">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            <span>WebSocket stream endpoints for low-latency notifications</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-300 text-xs">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            <span>Resilient HTTP Polling backup loops with exponential backoff</span>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <a href="#simulator" class="px-6 py-3 rounded-xl bg-brand-dark border border-brand-border hover:border-brand-500/50 transition-colors text-white font-mono text-xs inline-flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-brand-500"></span> Open Payload Console
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Code Screen Graphic -->
+                <div class="lg:col-span-7 bg-brand-dark border border-brand-border rounded-2xl overflow-hidden shadow-2xl">
+                    <div class="bg-brand-card border-b border-brand-border px-4 py-3 flex items-center justify-between">
+                        <span class="text-xs font-mono text-neutral-400">Interactive Swagger UI OpenAPI Specs</span>
+                        <span class="text-xs text-brand-500 font-mono">v1.1.0</span>
+                    </div>
+                    <div class="p-6 flex flex-col gap-4 font-mono text-xs text-neutral-300 overflow-x-auto">
+                        <!-- HTTP Endpoint 1 -->
+                        <div class="border border-brand-border rounded-xl overflow-hidden bg-brand-card">
+                            <div class="flex items-center gap-3 px-4 py-2.5 bg-emerald-500/10 border-b border-brand-border">
+                                <span class="bg-emerald-500 text-brand-dark px-2 py-0.5 rounded font-bold">GET</span>
+                                <span class="font-bold text-white text-xs">/health</span>
+                                <span class="text-neutral-500 text-[10px] ml-auto">Diagnostic Health Status</span>
+                            </div>
+                        </div>
+
+                        <!-- HTTP Endpoint 2 -->
+                        <div class="border border-brand-border rounded-xl overflow-hidden bg-brand-card">
+                            <div class="flex items-center gap-3 px-4 py-2.5 bg-emerald-500/10 border-b border-brand-border">
+                                <span class="bg-emerald-500 text-brand-dark px-2 py-0.5 rounded font-bold">GET</span>
+                                <span class="font-bold text-white text-xs">/v1/devices/{device_id}/toggles</span>
+                                <span class="text-neutral-500 text-[10px] ml-auto">Fetch Fail-Safe Configs</span>
+                            </div>
+                        </div>
+
+                        <!-- HTTP Endpoint 3 -->
+                        <div class="border border-brand-border rounded-xl overflow-hidden bg-brand-card">
+                            <div class="flex items-center gap-3 px-4 py-2.5 bg-blue-500/10 border-b border-brand-border">
+                                <span class="bg-blue-500 text-white px-2 py-0.5 rounded font-bold">POST</span>
+                                <span class="font-bold text-white text-xs">/v1/patient/calibrate</span>
+                                <span class="text-neutral-500 text-[10px] ml-auto">Set Profile & Height/Weight</span>
+                            </div>
+                        </div>
+
+                        <!-- WebSocket Endpoint 4 -->
+                        <div class="border border-brand-border rounded-xl overflow-hidden bg-brand-card">
+                            <div class="flex items-center gap-3 px-4 py-2.5 bg-purple-500/10 border-b border-brand-border">
+                                <span class="bg-purple-500 text-white px-1.5 py-0.5 rounded font-bold">WS</span>
+                                <span class="font-bold text-white text-xs">/v1/stream/telemetry</span>
+                                <span class="text-neutral-500 text-[10px] ml-auto">Persistent Real-Time Stream</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing / B2C Plans -->
+    <section id="pricing" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center flex flex-col gap-4 mb-20">
+                <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">Subscription Options</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Direct-to-Family & Corporate Access</h2>
+                <p class="text-neutral-400">
+                    Acquire your prototype node hardware once, and select your clinical telemetry dashboard service tier.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Plan 1 -->
+                <div class="bg-brand-card border border-brand-border rounded-2xl p-8 flex flex-col justify-between hover:border-brand-500/30 transition-all">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-white">Monthly Plan</h3>
+                            <span class="px-2.5 py-1 rounded bg-brand-500/10 border border-brand-500/20 text-brand-500 text-xs font-bold uppercase tracking-wider">No Contract</span>
+                        </div>
+                        <div class="flex items-baseline gap-2 mb-6">
+                            <span class="text-4xl sm:text-5xl font-black text-white">£29</span>
+                            <span class="text-neutral-400 text-sm">/ month</span>
+                        </div>
+                        <p class="text-neutral-400 text-sm mb-6 leading-relaxed">
+                            Complete access to the Aetherics family dashboard with zero lock-ins or contracts. Ideal for testing.
+                        </p>
+                        <hr class="border-brand-border my-6">
+                        <ul class="flex flex-col gap-4 text-sm text-neutral-300">
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0"></i> Unlimited Family Dashboard invites</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0"></i> Continuous Fall Prediction Telemetry</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0"></i> Real-time Push Alerts on Mobile Client</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0"></i> API Access for developers</li>
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <button onclick="openBookingModal('Monthly Plan (£29/mo)')" class="block w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-center border border-white/10 transition-colors">
+                            Subscribe Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Plan 2 -->
+                <div class="bg-brand-card border-2 border-brand-500 rounded-2xl p-8 flex flex-col justify-between hover:border-brand-500/50 transition-all glow-emerald relative">
+                    <div class="absolute -top-3.5 left-1/2 transform -translate-x-1/2 px-3 py-1 bg-brand-500 text-brand-dark rounded-full text-[10px] font-extrabold uppercase tracking-widest shadow-lg">
+                        Best Value
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-brand-500">Annual Care Package</h3>
+                            <span class="px-2.5 py-1 rounded bg-brand-500/20 text-brand-500 text-xs font-bold uppercase tracking-wider">Save 20%</span>
+                        </div>
+                        <div class="flex items-baseline gap-2 mb-6">
+                            <span class="text-4xl sm:text-5xl font-black text-white">£23</span>
+                            <span class="text-neutral-400 text-sm">/ month</span>
+                        </div>
+                        <p class="text-neutral-400 text-sm mb-6 leading-relaxed">
+                            Commitment to long-term safety. Billed annually at £276, including priority technical onboarding.
+                        </p>
+                        <hr class="border-brand-border my-6">
+                        <ul class="flex flex-col gap-4 text-sm text-neutral-300">
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0"></i> Everything in Monthly plan</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0"></i> Extended 1-year Hardware Warranty</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0"></i> Priority Setup & Custom Calibration</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0"></i> 1-Month Free Service Credit</li>
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <button onclick="openBookingModal('Annual Plan (£23/mo)')" class="block w-full py-3 rounded-xl bg-brand-500 text-brand-dark font-bold text-center hover:scale-[1.01] transition-transform shadow-lg shadow-brand-500/20">
+                            Subscribe Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center text-xs text-neutral-500">
+                * Note: Hardware Sensor Kit sold separately or available for lease alongside institutional plans. Contact sales for B2B virtual ward programs.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark border-t border-brand-border py-16">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center">
+                        <i data-lucide="activity" class="w-5 h-5 text-brand-dark"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white tracking-tight">Aethera Labs</span>
+                </div>
+                <p class="text-xs text-neutral-500 leading-relaxed">
+                    Camera-free Passive Ambient Intelligence platforms designed to protect our global silver economy with dignity and precision engineering.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Platform</h4>
+                <ul class="flex flex-col gap-2.5 text-xs text-neutral-400">
+                    <li><a href="#technology" class="hover:text-white">Active Technology</a></li>
+                    <li><a href="#simulator" class="hover:text-white">Interactive Simulator</a></li>
+                    <li><a href="#collaborators" class="hover:text-white">Collaborator Network</a></li>
+                    <li><a href="#api" class="hover:text-white">Swagger API Specs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Regulatory & Privacy</h4>
+                <ul class="flex flex-col gap-2.5 text-xs text-neutral-400">
+                    <li><a href="#" class="hover:text-white">GDPR Compliance</a></li>
+                    <li><a href="#" class="hover:text-white">HIPAA Secure</a></li>
+                    <li><a href="#" class="hover:text-white">FCC/RF Standards</a></li>
+                    <li><a href="#" class="hover:text-white">Terms of Use</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Contact & Support</h4>
+                <p class="text-xs text-neutral-400 mb-2">Inquiries about institutional pilots?</p>
+                <a href="mailto:info@aetheralabs.com" class="text-xs font-bold text-brand-500 hover:underline">support@aetheralabs.com</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-brand-border mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+            <span>© 2026 Aethera Labs Ltd. All rights reserved.</span>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-white">Privacy Statement</a>
+                <a href="#" class="hover:text-white">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DEMO BOOKING MODAL -->
+    <div id="booking-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/90 backdrop-blur-md hidden">
+        <div class="bg-brand-card border border-brand-border rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl relative">
+            
+            <!-- Modal Body -->
+            <div class="p-8">
+                <!-- Close Button -->
+                <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-neutral-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+
+                <!-- Initial Form State -->
+                <div id="booking-form-state">
+                    <div class="flex items-center gap-3 mb-4 text-brand-500">
+                        <i data-lucide="calendar" class="w-8 h-8"></i>
+                        <h3 class="text-2xl font-bold text-white">Book an Edge-AI Demo</h3>
+                    </div>
+                    <p class="text-neutral-400 text-sm mb-6">
+                        Schedule a live virtual walkthrough of Aethera's sensor-fusion models, API features, and dashboard integrations.
+                    </p>
+
+                    <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="flex flex-col gap-4">
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1">Your Name</label>
+                            <input type="text" required id="booking-name" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors" placeholder="Jane Doe">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1">Email Address</label>
+                            <input type="email" required id="booking-email" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors" placeholder="jane@healthcare-org.com">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-neutral-400 mb-1">Preferred Date</label>
+                                <input type="date" required id="booking-date" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-neutral-400 mb-1">Preferred Time</label>
+                                <select required id="booking-time" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors">
+                                    <option value="10:00 AM">10:00 AM GMT</option>
+                                    <option value="1:00 PM">1:00 PM GMT</option>
+                                    <option value="3:30 PM">3:30 PM GMT</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1">Monitored Sector/Case</label>
+                            <select id="booking-interest" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors">
+                                <option value="b2c">B2C Private Family Care</option>
+                                <option value="institutional">Virtual Wards / Hospital Ingestion</option>
+                                <option value="developer">Developer Ingest API Integration</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-brand-500 to-emerald-600 rounded-xl text-brand-dark font-extrabold hover:scale-[1.01] transition-transform shadow-lg shadow-brand-500/20">
+                            Confirm Time Slot
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Success Confirmation State -->
+                <div id="booking-success-state" class="hidden flex flex-col items-center text-center py-6 gap-4">
+                    <div class="w-16 h-16 rounded-full bg-emerald-500/10 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 animate-bounce">
+                        <i data-lucide="check" class="w-10 h-10 stroke-[3]"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">Demo Scheduled Successfully</h3>
+                    <p class="text-neutral-400 text-sm max-w-sm">
+                        Thank you, <span id="success-name" class="text-brand-500 font-bold"></span>! A confirmation email has been sent to <span id="success-email" class="text-brand-500 font-bold"></span> containing your Google Meet invitation link.
+                    </p>
+                    <div class="w-full p-4 rounded-xl bg-brand-dark/60 border border-brand-border font-mono text-xs text-neutral-400">
+                        <div class="flex justify-between border-b border-brand-border/40 pb-2 mb-2">
+                            <span>Time Slot:</span>
+                            <span id="success-date" class="text-white"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Meeting Channel:</span>
+                            <span class="text-brand-500 font-bold">Aethera Meet Node #3</span>
+                        </div>
+                    </div>
+                    <button onclick="closeBookingModal()" class="px-6 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold border border-white/10 text-sm transition-all mt-4">
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CAREER APPLICATION MODAL -->
+    <div id="apply-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/90 backdrop-blur-md hidden">
+        <div class="bg-brand-card border border-brand-border rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl relative">
+            <div class="p-8">
+                <!-- Close -->
+                <button onclick="closeApplyModal()" class="absolute top-4 right-4 text-neutral-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+
+                <!-- Initial Form -->
+                <div id="apply-form-state">
+                    <div class="flex items-center gap-3 mb-4 text-brand-500">
+                        <i data-lucide="briefcase" class="w-8 h-8"></i>
+                        <h3 class="text-2xl font-bold text-white">Apply for Vacancy</h3>
+                    </div>
+                    <p class="text-neutral-400 text-xs mb-6">
+                        You are submitting an application for the role: <span id="apply-role-title" class="font-bold text-white"></span>
+                    </p>
+
+                    <form id="apply-form" onsubmit="handleApplySubmit(event)" class="flex flex-col gap-4">
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1">Full Name</label>
+                            <input type="text" required id="apply-name" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors" placeholder="Alex Carter">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1">Email Address</label>
+                            <input type="email" required id="apply-email" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors" placeholder="alex@carter-dev.com">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1">Portfolio / Resume Link</label>
+                            <input type="url" required id="apply-link" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors" placeholder="https://github.com/alexcarter">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1">Why Aethera Labs?</label>
+                            <textarea id="apply-message" required rows="3" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors" placeholder="Explain your alignment with ambient safety architectures..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-brand-500 to-emerald-600 rounded-xl text-brand-dark font-extrabold hover:scale-[1.01] transition-transform shadow-lg shadow-brand-500/20 text-sm">
+                            Submit Application
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Success -->
+                <div id="apply-success-state" class="hidden flex flex-col items-center text-center py-6 gap-4">
+                    <div class="w-16 h-16 rounded-full bg-emerald-500/10 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 animate-bounce">
+                        <i data-lucide="check" class="w-10 h-10 stroke-[3]"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">Application Received</h3>
+                    <p class="text-neutral-400 text-sm max-w-sm">
+                        Thank you, <span id="app-success-name" class="text-brand-500 font-bold"></span>! Your application for the <span id="app-success-role" class="text-brand-500 font-bold"></span> position is securely logged. Our engineering leads will review your portfolio profiles.
+                    </p>
+                    <button onclick="closeApplyModal()" class="px-6 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold border border-white/10 text-sm transition-all mt-4">
+                        Close Board
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logic Script for Mobile Menu & Simulator Engine -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // 1. Mobile Menu Action
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when links are clicked
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Blueprint Tab Switcher
+        function switchBlueprintTab(tabId) {
+            // Hide all blueprint content blocks
+            document.querySelectorAll('.blueprint-content').forEach(block => {
+                block.classList.add('hidden');
+            });
+            // Show target block
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Reset tab styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn py-2.5 rounded-lg font-mono text-xs font-bold transition-all text-neutral-400 hover:text-white";
+            });
+
+            // Set active tab style
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.className = "tab-btn py-2.5 rounded-lg font-mono text-xs font-bold transition-all bg-brand-500 text-brand-dark shadow";
+        }
+
+        // 3. Demo Booking Modal Functions
+        const bookingModal = document.getElementById('booking-modal');
+        const formState = document.getElementById('booking-form-state');
+        const successState = document.getElementById('booking-success-state');
+
+        function openBookingModal(planName = '') {
+            bookingModal.classList.remove('hidden');
+            formState.classList.remove('hidden');
+            successState.classList.add('hidden');
+            if (planName) {
+                document.getElementById('booking-interest').value = planName.includes('mo') ? 'b2c' : 'institutional';
+            }
+            // Auto populate date field to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('booking-date').value = tomorrow.toISOString().split('T')[0];
+        }
+
+        function closeBookingModal() {
+            bookingModal.classList.add('hidden');
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('booking-name').value;
+            const email = document.getElementById('booking-email').value;
+            const date = document.getElementById('booking-date').value;
+            const time = document.getElementById('booking-time').value;
+
+            // Fill success fields
+            document.getElementById('success-name').innerText = name;
+            document.getElementById('success-email').innerText = email;
+            document.getElementById('success-date').innerText = `${date} at ${time}`;
+
+            // Switch views
+            formState.classList.add('hidden');
+            successState.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // 4. Careers Apply Modal
+        const applyModal = document.getElementById('apply-modal');
+        const applyFormState = document.getElementById('apply-form-state');
+        const applySuccessState = document.getElementById('apply-success-state');
+
+        function openApplyModal(roleName) {
+            applyModal.classList.remove('hidden');
+            applyFormState.classList.remove('hidden');
+            applySuccessState.classList.add('hidden');
+            document.getElementById('apply-role-title').innerText = roleName;
+        }
+
+        function closeApplyModal() {
+            applyModal.classList.add('hidden');
+        }
+
+        function handleApplySubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('apply-name').value;
+            const role = document.getElementById('apply-role-title').innerText;
+
+            document.getElementById('app-success-name').innerText = name;
+            document.getElementById('app-success-role').innerText = role;
+
+            applyFormState.classList.add('hidden');
+            applySuccessState.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // 5. Call for Collaboration Widget
+        const collabSuccess = document.getElementById('collab-success');
+        const collabFormContainer = document.getElementById('collab-form-container');
+
+        function handleCollabSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('collab-name').value;
+            const org = document.getElementById('collab-org').value;
+
+            document.getElementById('collab-success-name').innerText = name;
+            document.getElementById('collab-success-org').innerText = org;
+
+            collabFormContainer.classList.add('hidden');
+            collabSuccess.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function resetCollabForm() {
+            document.getElementById('collab-form').reset();
+            collabSuccess.classList.add('hidden');
+            collabFormContainer.classList.remove('hidden');
+        }
+
+        // 6. Interactive Simulator Logic
+        const calHeight = document.getElementById('cal-height');
+        const calWeight = document.getElementById('cal-weight');
+        const calBmiLabel = document.getElementById('cal-bmi-label');
+        const calMultiplierLabel = document.getElementById('cal-multiplier-label');
+
+        const toggleRadar = document.getElementById('toggle-radar');
+        const toggleThermal = document.getElementById('toggle-thermal');
+        const toggleMicrophone = document.getElementById('toggle-microphone');
+        const resetTogglesBtn = document.getElementById('reset-toggles-btn');
+
+        const simNormal = document.getElementById('sim-normal');
+        const simDangling = document.getElementById('sim-dangling');
+        const simPredictive = document.getElementById('sim-predictive');
+        const simCough = document.getElementById('sim-cough');
+
+        const displayHr = document.getElementById('display-hr');
+        const displayRr = document.getElementById('display-rr');
+        const displayTemp = document.getElementById('display-temp');
+        const displayStatus = document.getElementById('display-status');
+
+        const activeProtocolBadge = document.getElementById('active-protocol-badge');
+        const payloadTypeLabel = document.getElementById('payload-type-label');
+        const payloadConsole = document.getElementById('payload-console');
+
+        // Dynamic State Tracker
+        let currentBMI = 25.0;
+        let bmiMultiplier = 1.12;
+        let currentEvent = 'telemetry.vitals.daily';
+
+        // Calculation of BMI & Multipliers
+        function calculateBMIMetrics() {
+            const h = parseFloat(calHeight.value) / 100.0;
+            const w = parseFloat(calWeight.value);
+            if (h > 0 && w > 0) {
+                currentBMI = parseFloat((w / (h * h)).toFixed(1));
+                
+                // Calibration multiplier calculation based on BMI deviation from standard
+                let dev = currentBMI - 21.5;
+                let mult = 1.0 + (dev * 0.015);
+                bmiMultiplier = parseFloat(Math.max(0.7, Math.min(2.0, mult)).toFixed(2));
+
+                calBmiLabel.innerText = `BMI: ${currentBMI}`;
+                calMultiplierLabel.innerText = `Multiplier: ${bmiMultiplier}x`;
+                triggerCurrentTelemetryUpdate();
+            }
+        }
+
+        calHeight.addEventListener('input', calculateBMIMetrics);
+        calWeight.addEventListener('input', calculateBMIMetrics);
+
+        // Core Status Eval: Determines fallback protocols & fallback styles when toggled off
+        function evaluateFeatureState() {
+            const hasRadar = toggleRadar.checked;
+            const hasThermal = toggleThermal.checked;
+            const hasMic = toggleMicrophone.checked;
+
+            // WebSocket protocol drops to HTTP polling fallback if major components are down (simulates resilience)
+            if (!hasRadar && !hasThermal) {
+                activeProtocolBadge.innerText = "HTTP Polling Active";
+                activeProtocolBadge.className = "px-2 py-0.5 rounded bg-yellow-500/10 text-yellow-400 font-mono text-[10px] uppercase font-bold border border-yellow-500/20 animate-pulse";
+            } else {
+                activeProtocolBadge.innerText = "WebSockets Connected";
+                activeProtocolBadge.className = "px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono text-[10px] uppercase font-bold border border-emerald-500/20";
+            }
+
+            // Updates the dashboard elements depending on active hardware toggles
+            if (!hasRadar) {
+                displayHr.innerHTML = `<span class="text-neutral-600 font-mono text-base">N/A</span>`;
+                displayRr.innerHTML = `<span class="text-neutral-600 font-mono text-base">N/A</span>`;
+            } else {
+                displayHr.innerHTML = `71 <span class="text-xs font-normal text-neutral-400">BPM</span>`;
+                displayRr.innerHTML = `14.8 <span class="text-xs font-normal text-neutral-400">BPM</span>`;
+            }
+
+            if (!hasThermal) {
+                displayTemp.innerHTML = `<span class="text-neutral-600 font-mono text-base">N/A</span>`;
+            } else {
+                displayTemp.innerHTML = `36.6 <span class="text-xs font-normal text-neutral-400">°C</span>`;
+            }
+
+            triggerCurrentTelemetryUpdate();
+        }
+
+        toggleRadar.addEventListener('change', evaluateFeatureState);
+        toggleThermal.addEventListener('change', evaluateFeatureState);
+        toggleMicrophone.addEventListener('change', evaluateFeatureState);
+
+        resetTogglesBtn.addEventListener('click', () => {
+            toggleRadar.checked = true;
+            toggleThermal.checked = true;
+            toggleMicrophone.checked = true;
+            evaluateFeatureState();
+        });
+
+        // JSON Generation based on configuration & buttons pressed
+        function triggerCurrentTelemetryUpdate() {
+            const hasRadar = toggleRadar.checked;
+            const hasThermal = toggleThermal.checked;
+            const hasMic = toggleMicrophone.checked;
+            
+            let jsonPayload = {};
+
+            if (currentEvent === 'telemetry.vitals.daily') {
+                payloadTypeLabel.innerText = "EVENT: telemetry.vitals.daily";
+                displayStatus.innerText = "Active";
+                displayStatus.className = "text-sm font-black text-emerald-400 block mt-1.5 truncate";
+
+                jsonPayload = {
+                    "event_type": "telemetry.vitals.daily",
+                    "timestamp": new Date().toISOString(),
+                    "device_id": "aeth-node-0912X",
+                    "metrics": {
+                        "mean_heart_rate_bpm": hasRadar ? 72.1 : null,
+                        "resting_heart_rate_bpm": hasRadar ? 64.5 : null,
+                        "mean_respiration_rate_bpm": hasRadar ? 14.8 : null,
+                        "mean_hrv_rmssd_ms": hasRadar ? 32.4 : null,
+                        "average_thermal_baseline_celsius": hasThermal ? 36.6 : null,
+                        "respiratory_anomalies_detected": {
+                            "cough_count": hasMic ? 14 : null,
+                            "wheezing_episodes": hasMic ? 2 : null,
+                            "apnea_events": hasRadar ? 1 : null
+                        }
+                    }
+                };
+            } 
+            else if (currentEvent === 'alert.bed_exit.dangling') {
+                payloadTypeLabel.innerText = "EVENT: alert.bed_exit.dangling";
+                
+                if (!hasThermal) {
+                    displayStatus.innerText = "Bypassed (Thermal Off)";
+                    displayStatus.className = "text-sm font-black text-yellow-500 block mt-1.5 truncate";
+                    jsonPayload = {
+                        "error": "Acoustic / Thermal bypass triggered. alert.bed_exit.dangling requires Melexis MLX90640 active parsing.",
+                        "status": "bypassed"
+                    };
+                } else {
+                    displayStatus.innerText = "Imminent Bed Exit";
+                    displayStatus.className = "text-sm font-black text-red-500 block mt-1.5 truncate";
+
+                    jsonPayload = {
+                        "event_type": "alert.bed_exit.dangling",
+                        "timestamp": new Date().toISOString(),
+                        "device_id": "aeth-node-0912X",
+                        "location": "bedroom",
+                        "calibration_phase": "calibrated",
+                        "confidence_status": "medium",
+                        "telemetry_data": {
+                            "thermal_boundary_breach": true,
+                            "duration_seconds_dangling": 45,
+                            "micro_movement_frequency_hz": 1.4,
+                            "current_respiration_rate_bpm": hasRadar ? 22.4 : null
+                        }
+                    };
+                }
+            } 
+            else if (currentEvent === 'alert.fall.predictive') {
+                payloadTypeLabel.innerText = "EVENT: alert.fall.predictive";
+
+                if (!hasRadar) {
+                    displayStatus.innerText = "Bypassed (Radar Off)";
+                    displayStatus.className = "text-sm font-black text-yellow-500 block mt-1.5 truncate";
+                    jsonPayload = {
+                        "error": "Gait degradation / Instability detection bypassed. alert.fall.predictive requires IWR6843ISK active scanning.",
+                        "status": "bypassed"
+                    };
+                } else {
+                    displayStatus.innerText = "Instability Hazard";
+                    displayStatus.className = "text-sm font-black text-orange-500 block mt-1.5 truncate";
+
+                    jsonPayload = {
+                        "event_type": "alert.fall.predictive",
+                        "timestamp": new Date().toISOString(),
+                        "device_id": "aeth-node-0912X",
+                        "location": "living_room",
+                        "calibration_phase": "active_monitoring", 
+                        "confidence_status": "high",
+                        "telemetry_data": {
+                            "gait_velocity_deviation": -0.35,
+                            "postural_sway_index": 7.8,
+                            "historical_baseline_variance": "high_risk_threshold_exceeded",
+                            "bmi_calibration_multiplier": bmiMultiplier
+                        }
+                    };
+                }
+            }
+            else if (currentEvent === 'sound.cough') {
+                payloadTypeLabel.innerText = "EVENT: sound.classification";
+
+                if (!hasMic) {
+                    displayStatus.innerText = "Bypassed (Audio Off)";
+                    displayStatus.className = "text-sm font-black text-yellow-500 block mt-1.5 truncate";
+                    jsonPayload = {
+                        "error": "Acoustic signature classification bypassed. MEMS microphone toggled OFF.",
+                        "status": "bypassed"
+                    };
+                } else {
+                    displayStatus.innerText = "Spasmodic Coughing";
+                    displayStatus.className = "text-sm font-black text-indigo-400 block mt-1.5 truncate";
+
+                    jsonPayload = {
+                        "event_type": "sound.classification",
+                        "timestamp": new Date().toISOString(),
+                        "device_id": "aeth-node-0912X",
+                        "primary_class": "coughing",
+                        "decibel_peak_db": 74.5,
+                        "confidence_rating": 0.94,
+                        "metadata": {
+                            "vocal_distress_detected": false,
+                            "estimated_pain_probability": 0.12
+                        }
+                    };
+                }
+            }
+
+            payloadConsole.innerText = JSON.stringify(jsonPayload, null, 2);
+        }
+
+        // Sim Buttons Connections
+        simNormal.addEventListener('click', () => {
+            currentEvent = 'telemetry.vitals.daily';
+            triggerCurrentTelemetryUpdate();
+        });
+
+        simDangling.addEventListener('click', () => {
+            currentEvent = 'alert.bed_exit.dangling';
+            triggerCurrentTelemetryUpdate();
+        });
+
+        simPredictive.addEventListener('click', () => {
+            currentEvent = 'alert.fall.predictive';
+            triggerCurrentTelemetryUpdate();
+        });
+
+        simCough.addEventListener('click', () => {
+            currentEvent = 'sound.cough';
+            triggerCurrentTelemetryUpdate();
+        });
+
+        // Initialize display configuration on loading
+        window.onload = function() {
+            calculateBMIMetrics();
+            evaluateFeatureState();
+        }
+    </script>
+</body>
+</html>
