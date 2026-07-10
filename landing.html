@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth h-full bg-slate-950">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethera Labs — Aetherics Ambient Intelligence</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#1e293b',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #312e81;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5;
+        }
+        .glow-indigo {
+            box-shadow: 0 0 50px -10px rgba(79, 70, 229, 0.3);
+        }
+        .glow-emerald {
+            box-shadow: 0 0 50px -10px rgba(16, 185, 129, 0.2);
+        }
+    </style>
+</head>
+<body class="text-slate-100 font-sans antialiased min-h-full flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-900 px-4 py-4 md:px-8">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <span class="p-2 bg-indigo-500/10 text-indigo-400 rounded-lg border border-indigo-500/20 group-hover:border-indigo-500/40 transition">
+                    <svg class="w-6 h-6 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </span>
+                <div>
+                    <span class="text-lg font-bold tracking-tight text-white block">Aethera Labs</span>
+                    <span class="text-[10px] text-indigo-400 font-mono tracking-widest uppercase">Wave Physics R&D</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#the-product" class="hover:text-white transition">The Product</a>
+                <a href="#the-science" class="hover:text-white transition">The Science</a>
+                <a href="#collaborators" class="hover:text-white transition">Collaboration</a>
+                <a href="#investors" class="hover:text-white transition">Investors & Grants</a>
+                <a href="#careers" class="hover:text-white transition">Careers</a>
+            </div>
+
+            <!-- Header Action Button -->
+            <div>
+                <a href="#join-coalition" class="text-xs font-semibold px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition shadow-lg shadow-indigo-950/40">
+                    Join Coalition
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative overflow-hidden py-16 lg:py-24 border-b border-slate-900 bg-gradient-to-b from-slate-950 via-slate-900/30 to-slate-950">
+        <!-- Ambient Background Gradients -->
+        <div class="absolute top-10 left-1/4 w-96 h-96 bg-indigo-900/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-emerald-900/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Hero Typography -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-indigo-400 text-xs font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-ping"></span>
+                    Actively Seeking Seed-Stage Partners & Collaborators
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+                    Continuous Protection. <br class="hidden sm:block"/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400">Zero Surveillance.</span>
+                </h1>
+                
+                <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl">
+                    Developed by <strong class="text-slate-200">Aethera Labs</strong>, <strong class="text-slate-200">Aetherics</strong> utilizes 60GHz mmWave radar technology to provide medical-grade ambient telemetry. We map movement, gait speed, and vital signs across entire rooms—without cameras, wearables, or personal intrusion.
+                </p>
+
+                <!-- Core Call to Actions -->
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="#join-coalition" class="px-6 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg text-sm transition shadow-lg shadow-indigo-950/50 flex items-center gap-2">
+                        <span>Partner With Us</span>
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </a>
+                    <a href="#the-science" class="px-6 py-3.5 bg-slate-900 hover:bg-slate-850 text-slate-300 font-semibold rounded-lg text-sm transition border border-slate-800 flex items-center gap-2">
+                        <span>Read R&D Roadmap</span>
+                    </a>
+                </div>
+
+                <!-- Trusted/Compliance Badge Strip -->
+                <div class="pt-6 border-t border-slate-900/80 flex flex-wrap gap-6 items-center text-slate-500">
+                    <span class="text-xs uppercase font-mono tracking-wider font-semibold">Compliance Target Framework:</span>
+                    <div class="flex gap-4 text-[10px] font-bold tracking-widest text-slate-400 uppercase">
+                        <span class="px-2 py-1 bg-slate-900 rounded border border-slate-800">DCB0129 Clinician Certified</span>
+                        <span class="px-2 py-1 bg-slate-900 rounded border border-slate-800">GDPR Compliant</span>
+                        <span class="px-2 py-1 bg-slate-900 rounded border border-slate-800">NHS virtual ready</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Visualisation Console -->
+            <div class="lg:col-span-5 bg-slate-900/50 border border-slate-800 p-6 rounded-2xl shadow-2xl relative glow-indigo backdrop-blur-sm">
+                <div class="absolute top-3 right-4 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-[10px] font-mono font-bold text-slate-400 tracking-wider">AETHERICS ACTIVE GRID</span>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                        <h3 class="text-xs font-bold text-indigo-400 font-mono tracking-widest uppercase">Live Telemetry Simulator</h3>
+                        <span class="text-[9px] bg-slate-850 text-slate-400 font-mono px-2 py-0.5 rounded border border-slate-800">aetheralab.co.uk</span>
+                    </div>
+
+                    <!-- Simulator Canvas Wrapper -->
+                    <div class="relative bg-slate-950 rounded-lg overflow-hidden border border-slate-850 aspect-video flex items-center justify-center">
+                        <canvas id="radarCanvas" class="absolute inset-0 w-full h-full"></canvas>
+                        
+                        <!-- Internal overlay UI metrics -->
+                        <div class="absolute bottom-3 left-3 pointer-events-none bg-slate-950/85 p-2.5 rounded-md border border-slate-900 text-[10px] font-mono space-y-1">
+                            <div class="text-indigo-400 font-bold">Signal: 60GHz Frequency Sweep</div>
+                            <div class="text-slate-400">Resolution: <span class="text-white font-bold">2.4mm Grid Precision</span></div>
+                            <div class="text-slate-400">Target State: <span id="telemetryState" class="text-emerald-400 font-bold uppercase">Steady Stride</span></div>
+                        </div>
+
+                        <!-- Fall Alert Flash Overlay -->
+                        <div id="fallAlert" class="absolute inset-0 bg-rose-950/40 border-2 border-rose-500 animate-pulse flex items-center justify-center hidden">
+                            <span class="bg-rose-600 text-white text-[10px] font-mono font-bold px-3 py-1.5 rounded shadow-lg uppercase tracking-widest">
+                                Immediate Safeguard Fall Detected
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Controls -->
+                    <div class="space-y-2">
+                        <div class="text-[10px] font-mono uppercase text-slate-500 font-bold">Interact with Waveform Processing Modality:</div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button id="btn-mode-gait" class="text-[10px] font-bold py-2 bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white rounded border border-indigo-500/20 transition">
+                                Gait Target
+                            </button>
+                            <button id="btn-mode-vitals" class="text-[10px] font-bold py-2 bg-slate-950 hover:bg-indigo-600 text-slate-400 hover:text-white rounded border border-slate-850 transition">
+                                Vital Signs
+                            </button>
+                            <button id="btn-mode-fall" class="text-[10px] font-bold py-2 bg-slate-950 hover:bg-rose-600 text-slate-400 hover:text-white rounded border border-slate-850 transition">
+                                Simulate Fall
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- COLLABORATION VALUE BANNER -->
+    <section class="bg-indigo-950/20 py-8 border-b border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row gap-6 justify-between items-center">
+            <div>
+                <h4 class="text-sm font-semibold text-white tracking-wide uppercase">Strategic R&D Focus</h4>
+                <p class="text-xs text-slate-400 mt-1">We are actively forming a cross-disciplinary team of clinicians, hardware manufacturers, and machine learning researchers.</p>
+            </div>
+            <div class="flex gap-4">
+                <a href="#join-coalition" class="text-xs font-semibold px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded transition">Apply as Collaborator</a>
+                <a href="#careers" class="text-xs font-semibold px-4 py-2 bg-slate-900 hover:bg-slate-850 text-slate-300 rounded border border-slate-800 transition">View Core Vacancies</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: THE PRODUCT (AETHERICS) -->
+    <section id="the-product" class="py-16 md:py-24 border-b border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <h2 class="text-xs font-bold text-indigo-400 font-mono tracking-widest uppercase">The Aetherics Platform</h2>
+                <p class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">Preserving Dignity through Passive Intelligence</p>
+                <p class="text-sm text-slate-400">Aging populations demand continuous digital health protection, but deserve absolute spatial privacy. Aetherics bridges this gap.</p>
+            </div>
+
+            <!-- 3-Column Core Value Propositions -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Value 1 -->
+                <div class="bg-slate-900 border border-slate-850 p-6 rounded-xl hover:border-slate-700 transition flex flex-col justify-between">
+                    <div>
+                        <span class="p-3 bg-indigo-500/10 text-indigo-400 rounded-lg border border-indigo-500/20 inline-block mb-6">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </span>
+                        <h3 class="text-lg font-bold text-white mb-2">Absolute Optical Privacy</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            No lens. No camera feed. No local video storage. Aetherics utilizes high-frequency radar waves to map safety profiles in bedrooms, bathrooms, and high-risk wards without capturing images of the patient.
+                        </p>
+                    </div>
+                    <span class="text-[10px] font-mono text-indigo-400 mt-6 font-bold uppercase tracking-wider block">100% GDPR Safe by Design</span>
+                </div>
+
+                <!-- Value 2 -->
+                <div class="bg-slate-900 border border-slate-850 p-6 rounded-xl hover:border-slate-700 transition flex flex-col justify-between">
+                    <div>
+                        <span class="p-3 bg-indigo-500/10 text-indigo-400 rounded-lg border border-indigo-500/20 inline-block mb-6">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </span>
+                        <h3 class="text-lg font-bold text-white mb-2">Predictive Gait Trajectory</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Instead of reactively sounding an alarm after a fall, our Edge-AI continuously samples stride length, foot lift velocity, and gait asymmetry, predicting risk factor anomalies up to two weeks before a physical fall occurs.
+                        </p>
+                    </div>
+                    <span class="text-[10px] font-mono text-indigo-400 mt-6 font-bold uppercase tracking-wider block">Clinical AI Forecasting</span>
+                </div>
+
+                <!-- Value 3 -->
+                <div class="bg-slate-900 border border-slate-850 p-6 rounded-xl hover:border-slate-700 transition flex flex-col justify-between">
+                    <div>
+                        <span class="p-3 bg-indigo-500/10 text-indigo-400 rounded-lg border border-indigo-500/20 inline-block mb-6">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                        </span>
+                        <h3 class="text-lg font-bold text-white mb-2">Zero-Wearable Bio-Telemetry</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Seniors consistently reject wristbands and chest monitors. Aetherics uses advanced micromotion analysis to isolate respiration patterns and resting heart rates directly from the radar signal bounce, completely hands-free.
+                        </p>
+                    </div>
+                    <span class="text-[10px] font-mono text-indigo-400 mt-6 font-bold uppercase tracking-wider block">Wearable-Free Vital Monitoring</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: THE SCIENCE & R&D (AETHERA LABS) -->
+    <section id="the-science" class="py-16 md:py-24 border-b border-slate-900 bg-slate-900/10">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Graphic representation of the mmWave node mesh -->
+            <div class="lg:col-span-5 order-last lg:order-first">
+                <div class="border border-slate-800 bg-slate-950 p-6 rounded-2xl glow-emerald space-y-6">
+                    <div class="flex justify-between items-center border-b border-slate-900 pb-3">
+                        <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">AETHERICS NODE TOPOLOGY</span>
+                        <span class="text-[9px] text-slate-500 font-mono">Gupta Privacy Core</span>
+                    </div>
+
+                    <!-- SVG Graphic illustrating spatial layout -->
+                    <div class="relative w-full aspect-square bg-slate-950 rounded-lg flex items-center justify-center border border-slate-900 overflow-hidden">
+                        <!-- Simulated room map -->
+                        <div class="absolute inset-4 border border-dashed border-slate-800 rounded"></div>
+                        
+                        <!-- Radar waves (Concentric circles in SVG) -->
+                        <svg class="absolute inset-0 w-full h-full text-indigo-500/20" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                            <circle cx="50" cy="15" r="10" stroke-width="0.5" stroke-dasharray="1 2"/>
+                            <circle cx="50" cy="15" r="25" stroke-width="0.5" stroke-dasharray="1 2"/>
+                            <circle cx="50" cy="15" r="45" stroke-width="0.5" stroke-dasharray="1 2"/>
+                            <circle cx="50" cy="15" r="65" stroke-width="0.5" stroke-dasharray="1 2"/>
+                        </svg>
+
+                        <!-- Hardware anchors nodes -->
+                        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
+                            <span class="w-6 h-6 rounded-full bg-indigo-500/20 border border-indigo-400 text-indigo-400 flex items-center justify-center font-mono text-xs font-bold shadow-lg animate-pulse">A</span>
+                            <span class="text-[8px] text-indigo-300 font-mono block mt-1">Master Anchor</span>
+                        </div>
+
+                        <div class="absolute bottom-6 left-6 text-center">
+                            <span class="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-400 flex items-center justify-center font-mono text-[10px] font-bold">B1</span>
+                            <span class="text-[8px] text-emerald-300 font-mono block mt-1">Beacon 1</span>
+                        </div>
+
+                        <div class="absolute bottom-6 right-6 text-center">
+                            <span class="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-400 flex items-center justify-center font-mono text-[10px] font-bold">B2</span>
+                            <span class="text-[8px] text-emerald-300 font-mono block mt-1">Beacon 2</span>
+                        </div>
+
+                        <!-- Moving Target points point-cloud representation -->
+                        <div class="absolute top-1/2 left-1/3 text-center animate-bounce">
+                            <div class="flex flex-col gap-1 items-center">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-md shadow-emerald-950"></span>
+                                <span class="text-[7px] bg-emerald-950 border border-emerald-500/30 text-emerald-300 px-1 rounded font-mono font-bold">Active Patient Target</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-900 space-y-2 text-xs">
+                        <div class="font-bold text-white">How Aethera Labs Achieves Privacy:</div>
+                        <p class="text-slate-400 text-[11px] leading-relaxed">
+                            Instead of capturing pixel grids, the Aetherics sweep maps environment reflection delays. The resulting coordinate stream is immediately filtered by our **Gupta Privacy Engine**, transforming reflections into anonymised, non-reversible coordinate points.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deep science explanatory copy -->
+            <div class="lg:col-span-7 space-y-6">
+                <h2 class="text-xs font-bold text-emerald-400 font-mono tracking-widest uppercase">The Deep Tech Core</h2>
+                <h3 class="text-3xl font-extrabold text-white leading-tight">Born in the Labs. Built for Scalable Clinical Integrity.</h3>
+                
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Aethera Labs was founded with a singular mission: to master millimeter-wave technology for global social care systems. Unlike low-fidelity Bluetooth proximity trackers or expensive infrared cameras, our systems harness the raw power of wave physics.
+                </p>
+
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h4 class="text-white font-bold text-sm">60GHz High-Frequency Radar Arrays</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed mt-1">Providing up to 4x the accuracy of traditional 24GHz radar bands, the Aetherics platform maps skeletal coordinates with absolute precision, even through physical blankets, sheets, and light drywall.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h4 class="text-white font-bold text-sm">On-Chip Edge Inference</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed mt-1">We run our machine learning neural pipelines directly at the edge—inside the room. This ensures offline security compliance, zero bandwidth overhead for care homes, and instantaneous alert generation.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h4 class="text-white font-bold text-sm">Universal Integration Ecosystem</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed mt-1">Aetherics features open JSON APIs ready for direct communication with major EHR networks (Epic Systems, Cerner) and regional telecare alarm units.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION: COLLABORATION PLATFORM & CASE STUDY INVITATION -->
+    <section id="collaborators" class="py-16 md:py-24 border-b border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <h2 class="text-xs font-bold text-indigo-400 font-mono tracking-widest uppercase">The Clinical Coalition</h2>
+                    <h3 class="text-3xl font-extrabold text-white leading-tight">Active Call for Clinical Trials & Beta Partners</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        To validate Aetherics’ proprietary fall-prediction algorithms, Aethera Labs is actively deploying beta mesh kits across selected virtual wards and private care environments. We are looking for early adopters, clinical innovators, and researchers who wish to lead the transition to passive monitoring.
+                    </p>
+
+                    <div class="bg-indigo-950/20 border border-indigo-500/20 p-5 rounded-xl space-y-3">
+                        <div class="text-xs font-bold text-white uppercase tracking-wider">What Beta Partners Receive:</div>
+                        <ul class="space-y-2 text-xs text-slate-300">
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                                Full deployment of Aetherics Mesh hardware (1 Anchor + 2 Beacons per ward bed)
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                                Dedicated engineering support for local network configurations
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                                Co-authorship credits on upcoming clinical validation papers & publications
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Strategic partner criteria breakdown cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="p-5 bg-slate-900 border border-slate-850 rounded-xl hover:border-slate-800 transition">
+                        <h4 class="text-white font-bold text-sm">NHS Trusts & ICSs</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed mt-2">Integrating into virtual ward pipelines to help safely accelerate home-discharge procedures.</p>
+                        <a href="#join-coalition" class="text-[10px] text-indigo-400 font-bold uppercase tracking-wider block mt-4 hover:underline">Apply for Trial Access &rarr;</a>
+                    </div>
+
+                    <div class="p-5 bg-slate-900 border border-slate-850 rounded-xl hover:border-slate-800 transition">
+                        <h4 class="text-white font-bold text-sm">Residential Care Networks</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed mt-2">Deploying spatial monitors in dementia-care units to significantly reduce nightly safety incidents.</p>
+                        <a href="#join-coalition" class="text-[10px] text-indigo-400 font-bold uppercase tracking-wider block mt-4 hover:underline">Request Proof-of-Concept &rarr;</a>
+                    </div>
+
+                    <div class="p-5 bg-slate-900 border border-slate-850 rounded-xl hover:border-slate-800 transition">
+                        <h4 class="text-white font-bold text-sm">Academic Researchers</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed mt-2">Leveraging anonymized gait velocities to study early indications of muscular or cognitive decline.</p>
+                        <a href="#join-coalition" class="text-[10px] text-indigo-400 font-bold uppercase tracking-wider block mt-4 hover:underline">Partner on Research &rarr;</a>
+                    </div>
+
+                    <div class="p-5 bg-slate-900 border border-slate-850 rounded-xl hover:border-slate-800 transition">
+                        <h4 class="text-white font-bold text-sm">Hardware Distributors</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed mt-2">Partnering to license our Edge-AI firmware onto existing local ambient sensor setups.</p>
+                        <a href="#join-coalition" class="text-[10px] text-indigo-400 font-bold uppercase tracking-wider block mt-4 hover:underline">Explore Licensing Options &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: INVESTORS & GRANTS PORTAL -->
+    <section id="investors" class="py-16 md:py-24 border-b border-slate-900 bg-slate-900/10">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <h2 class="text-xs font-bold text-emerald-400 font-mono tracking-widest uppercase">Growth Capital & Grants</h2>
+                <p class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">Vanguard Funding & Financial Soundness</p>
+                <p class="text-sm text-slate-400">Backing deep tech that addresses critical structural shifts in global demographics.</p>
+            </div>
+
+            <!-- Financial Indicators Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-slate-900 border border-slate-850 p-6 rounded-xl hover:border-slate-800 transition">
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-semibold mb-2">Unlocking Regional Care Markets</div>
+                    <div class="text-3xl font-black text-white">£12.4B</div>
+                    <p class="text-xs text-slate-400 leading-relaxed mt-3">
+                        The addressable UK & European market size for senior ambient monitoring and digital predictive telehealth platforms—driven by unprecedented structural aging pressures.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-slate-900 border border-slate-850 p-6 rounded-xl hover:border-slate-800 transition">
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-semibold mb-2">Projected Software Margin</div>
+                    <div class="text-3xl font-black text-emerald-400">81.4%</div>
+                    <p class="text-xs text-slate-400 leading-relaxed mt-3">
+                        High operating leverage post-deployment. Moving raw telemetry points over lightweight coordinate paths bypasses expensive camera video cloud processing overheads completely.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-slate-900 border border-slate-850 p-6 rounded-xl hover:border-slate-800 transition">
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-semibold mb-2">Grants & Subsidies pipeline</div>
+                    <div class="text-3xl font-black text-white">Active applications</div>
+                    <p class="text-xs text-slate-400 leading-relaxed mt-3">
+                        Aethera Labs maintains a robust pipeline targeting Innovate UK, NIHR, and SBRI clinical-grade innovation grants to scale our safety algorithms across regions.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Investor CTA Box -->
+            <div class="mt-12 p-8 bg-slate-900 border border-slate-800 rounded-2xl glow-indigo flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <h4 class="text-white font-bold text-lg">Request Audited Financial Models & Pitch Deck</h4>
+                    <p class="text-xs text-slate-400 mt-1">Access detailed CAC:CLV ratios, 5-Year projections, and deep tech regulatory roadmaps via our secured investor data portal.</p>
+                </div>
+                <a href="#join-coalition" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition uppercase tracking-wider shadow-md">
+                    Request Dossier Access
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: CAREERS / TALENT ACQUISITION -->
+    <section id="careers" class="py-16 md:py-24 border-b border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <h2 class="text-xs font-bold text-indigo-400 font-mono tracking-widest uppercase">Join the Team</h2>
+                    <h3 class="text-3xl font-extrabold text-white leading-tight">Master the Wave with Aethera Labs</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        We are an R&D-first collective assembling a high-performance workforce to reshape preventative medicine. If you are passionate about digital signal processing, edge machine learning, or medical device regulation, we want you in the room.
+                    </p>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-850">
+                        <div class="text-xs text-indigo-400 font-bold mb-1">Company Culture Statement:</div>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">
+                            No rigid hierarchies. Bold physics first. High autonomy. We design, prototype, and ship hardware/firmware from scratch with a unified focus on absolute privacy.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Job Postings List -->
+                <div class="lg:col-span-7 space-y-4">
+                    <!-- Job 1 -->
+                    <div class="p-5 bg-slate-900 border border-slate-850 rounded-xl hover:border-slate-800 transition flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <span class="text-[9px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider font-mono inline-block mb-2">Technical / R&D</span>
+                            <h4 class="text-white font-bold text-base">Senior Edge AI Engineer (Pose Estimation)</h4>
+                            <p class="text-xs text-slate-500 mt-1">Focus: Signal filtering algorithms, coordinate coordinate extraction model deployment, and real-time inference optimization on low-power SOCs.</p>
+                        </div>
+                        <a href="#join-coalition" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs font-semibold transition shrink-0">Apply</a>
+                    </div>
+
+                    <!-- Job 2 -->
+                    <div class="p-5 bg-slate-900 border border-slate-850 rounded-xl hover:border-slate-800 transition flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <span class="text-[9px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider font-mono inline-block mb-2">Clinical / GTM</span>
+                            <h4 class="text-white font-bold text-base">Clinical Research & Validation Lead</h4>
+                            <p class="text-xs text-slate-500 mt-1">Focus: Managing virtual-ward trials, securing DCB0129 validation pathway clearances, and collaborating with NHS Innovation hubs.</p>
+                        </div>
+                        <a href="#join-coalition" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs font-semibold transition shrink-0">Apply</a>
+                    </div>
+
+                    <!-- Job 3 -->
+                    <div class="p-5 bg-slate-900 border border-slate-850 rounded-xl hover:border-slate-800 transition flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <span class="text-[9px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider font-mono inline-block mb-2">Systems / HW</span>
+                            <h4 class="text-white font-bold text-base">60GHz Embedded Systems Firmware Lead</h4>
+                            <p class="text-xs text-slate-500 mt-1">Focus: Micro-motion vital sign filtering, radar antenna beamforming protocols, and RF circuit integrations.</p>
+                        </div>
+                        <a href="#join-coalition" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs font-semibold transition shrink-0">Apply</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: CONSOLIDATED INTAKE FORM -->
+    <section id="join-coalition" class="py-16 md:py-24 bg-gradient-to-b from-slate-950 to-slate-900/40">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl relative glow-indigo">
+                
+                <!-- Header Banner of the Form container -->
+                <div class="p-6 md:p-8 bg-slate-950 border-b border-slate-850 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white tracking-tight">Begin Your Collaboration</h3>
+                        <p class="text-xs text-slate-400 mt-1">Select your stakeholder profile to customize your digital introduction dossier.</p>
+                    </div>
+                    <span class="text-[10px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded font-mono px-3 py-1 font-bold">
+                        Aethera Labs Portal
+                    </span>
+                </div>
+
+                <div class="p-6 md:p-8">
+                    <!-- Multi-Step Dynamic Selector -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        <button type="button" onclick="selectFormProfile('partner')" id="profile-partner" class="p-4 rounded-xl border text-left transition bg-indigo-950/20 border-indigo-500/40 text-indigo-300">
+                            <span class="block text-xs font-bold uppercase tracking-wider">Clinical</span>
+                            <span class="block text-[10px] opacity-75 mt-1">Partner / NHS Beta</span>
+                        </button>
+                        <button type="button" onclick="selectFormProfile('investor')" id="profile-investor" class="p-4 rounded-xl border text-left transition bg-slate-950 border-slate-850 text-slate-400">
+                            <span class="block text-xs font-bold uppercase tracking-wider">Financial</span>
+                            <span class="block text-[10px] opacity-75 mt-1">VC / Investor</span>
+                        </button>
+                        <button type="button" onclick="selectFormProfile('candidate')" id="profile-candidate" class="p-4 rounded-xl border text-left transition bg-slate-950 border-slate-850 text-slate-400">
+                            <span class="block text-xs font-bold uppercase tracking-wider">Talent</span>
+                            <span class="block text-[10px] opacity-75 mt-1">Staff Candidate</span>
+                        </button>
+                        <button type="button" onclick="selectFormProfile('grant')" id="profile-grant" class="p-4 rounded-xl border text-left transition bg-slate-950 border-slate-850 text-slate-400">
+                            <span class="block text-xs font-bold uppercase tracking-wider">Grants</span>
+                            <span class="block text-[10px] opacity-75 mt-1">Grant Issuer / Body</span>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Intake Fields -->
+                    <form id="intakeForm" class="space-y-6" onsubmit="handleFormSubmission(event)">
+                        <input type="hidden" id="selectedProfile" name="selectedProfile" value="partner">
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="text-xs text-slate-300 font-semibold block mb-2">First & Last Name</label>
+                                <input required type="text" id="form-name" class="w-full bg-slate-950 border border-slate-850 rounded-lg p-3 text-xs focus:border-indigo-500 outline-none text-white transition"/>
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-300 font-semibold block mb-2">Professional Email Address</label>
+                                <input required type="email" id="form-email" class="w-full bg-slate-950 border border-slate-850 rounded-lg p-3 text-xs focus:border-indigo-500 outline-none text-white transition"/>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="text-xs text-slate-300 font-semibold block mb-2">Organisation / Institution Name</label>
+                                <input required type="text" id="form-org" class="w-full bg-slate-950 border border-slate-850 rounded-lg p-3 text-xs focus:border-indigo-500 outline-none text-white transition"/>
+                            </div>
+                            <div>
+                                <label id="dynamic-field-label" class="text-xs text-slate-300 font-semibold block mb-2">Clinical Care Beds / Target Ward Count</label>
+                                <input type="text" id="form-dynamic" class="w-full bg-slate-950 border border-slate-850 rounded-lg p-3 text-xs focus:border-indigo-500 outline-none text-white transition" placeholder="e.g. 50 beds"/>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-xs text-slate-300 font-semibold block mb-2">Strategic Goal or Message</label>
+                            <textarea required id="form-message" rows="4" class="w-full bg-slate-950 border border-slate-850 rounded-lg p-3 text-xs focus:border-indigo-500 outline-none text-white transition" placeholder="Tell us how you would like to collaborate..."></textarea>
+                        </div>
+
+                        <!-- Submit Button with live confirmation message feedback -->
+                        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-slate-850">
+                            <span class="text-[10px] text-slate-500 font-mono">Host Endpoint Secure: <strong class="text-slate-400">aetheralab.co.uk</strong></span>
+                            <button type="submit" class="w-full sm:w-auto px-6 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-lg shadow-indigo-950/40">
+                                Send Strategic Dossier Request
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Submission Success Notification Box (Initially Hidden) -->
+                    <div id="formSuccessMessage" class="hidden mt-6 bg-emerald-950/20 border border-emerald-500/30 p-5 rounded-xl flex items-start gap-4">
+                        <span class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Introduction Dossier Transmitted Successfully</h4>
+                            <p id="success-text" class="text-xs text-slate-400 mt-1 leading-relaxed">Thank you. An R&D team specialist from Aethera Labs will review your clinical credentials and forward relevant beta setup requirements within 24 working hours.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SEGMENT -->
+    <footer class="border-t border-slate-900 bg-slate-950 py-12 px-4 md:px-8 mt-auto">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="p-2 bg-indigo-500/10 text-indigo-400 rounded-lg border border-indigo-500/20">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <span class="text-base font-bold text-white block">Aethera Labs</span>
+                        <span class="text-[9px] text-indigo-400 font-mono tracking-wider uppercase">Future-Ready Ambient Medicine</span>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Mastering wave-based telemetry to safeguard dignity across virtual wards, institutional environments, and smart homes.
+                </p>
+            </div>
+
+            <!-- Footer links columns -->
+            <div>
+                <h5 class="text-xs font-mono font-bold text-slate-400 tracking-wider uppercase mb-4">R&D Frameworks</h5>
+                <ul class="space-y-2 text-xs text-slate-500">
+                    <li><a href="#the-science" class="hover:text-slate-300">60GHz Active Radar Arrays</a></li>
+                    <li><a href="#the-science" class="hover:text-slate-300">Gupta Core-AI Framework</a></li>
+                    <li><a href="#the-science" class="hover:text-slate-300">Edge Inference Optimisation</a></li>
+                    <li><a href="#the-science" class="hover:text-slate-300">Clinical Gait Velocity Indexes</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="text-xs font-mono font-bold text-slate-400 tracking-wider uppercase mb-4">Products & Trust</h5>
+                <ul class="space-y-2 text-xs text-slate-500">
+                    <li><a href="#the-product" class="hover:text-slate-300">Aetherics Virtual Ward Kit</a></li>
+                    <li><a href="#the-product" class="hover:text-slate-300">Anonymised Telemetry Hub</a></li>
+                    <li><a href="#the-product" class="hover:text-slate-300">Respiration Bio-Feedback</a></li>
+                    <li><a href="#the-product" class="hover:text-slate-300">EHR Epic System Integration</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="text-xs font-mono font-bold text-slate-400 tracking-wider uppercase mb-4">Corporate & Legal</h5>
+                <ul class="space-y-2 text-xs text-slate-500 font-mono">
+                    <li>Company: <strong class="text-slate-400">Aethera Labs Ltd</strong></li>
+                    <li>Route: <a href="https://aetheralab.co.uk" target="_blank" class="text-indigo-400 hover:underline">aetheralab.co.uk</a></li>
+                    <li>Framework: <span class="text-slate-400">DCB0129 Clinician Pathway</span></li>
+                    <li>Standards: <span class="text-slate-400">GDPR / NHS Compliant</span></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto border-t border-slate-900 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <div>
+                &copy; 2026 Aethera Labs Ltd. All rights reserved. Registered in the United Kingdom.
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-slate-300">Privacy Policy</a>
+                <a href="#" class="hover:text-slate-300">Cookie Protocol</a>
+                <a href="#" class="hover:text-slate-300">Clinical Governance</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT SIMULATION MACHINE -->
+    <script>
+        // Set up the interactive coordinate simulator Canvas
+        const canvas = document.getElementById('radarCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Dynamic State configurations
+        let simMode = 'gait'; // 'gait' | 'vitals' | 'fall'
+        let frameCount = 0;
+        let heartRate = 72;
+        let scaleRatio = window.devicePixelRatio || 1;
+
+        // Coordinates arrays for simulated coordinate mapping points
+        let skeletonPoints = [
+            { x: 120, y: 110, size: 4, name: 'head' },
+            { x: 120, y: 130, size: 5, name: 'spine' },
+            { x: 105, y: 125, size: 3, name: 'shoulder_l' },
+            { x: 135, y: 125, size: 3, name: 'shoulder_r' },
+            { x: 100, y: 145, size: 2.5, name: 'hand_l' },
+            { x: 140, y: 145, size: 2.5, name: 'hand_r' },
+            { x: 110, y: 170, size: 3.5, name: 'knee_l' },
+            { x: 130, y: 170, size: 3.5, name: 'knee_r' },
+            { x: 108, y: 200, size: 3, name: 'foot_l' },
+            { x: 132, y: 200, size: 3, name: 'foot_r' }
+        ];
+
+        // Base Target values
+        let targetX = 0;
+        let targetY = 0;
+        let walkPhase = 0;
+
+        function initCanvas() {
+            // Match canvas coordinates layout to the actual screen width/height ratio
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * scaleRatio;
+            canvas.height = rect.height * scaleRatio;
+            ctx.scale(scaleRatio, scaleRatio);
+        }
+
+        function drawRadarSimulation() {
+            const width = canvas.width / scaleRatio;
+            const height = canvas.height / scaleRatio;
+
+            // Clear frame
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw dark background grid grid coordinate lines
+            ctx.strokeStyle = 'rgba(79, 70, 229, 0.05)';
+            ctx.lineWidth = 1;
+            const gridSize = 30;
+            for (let x = 0; x < width; x += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+                ctx.stroke();
+            }
+            for (let y = 0; y < height; y += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+                ctx.stroke();
+            }
+
+            // Draw Radar anchor sweep waves
+            frameCount++;
+            const radarAnchorX = width / 2;
+            const radarAnchorY = 15;
+
+            // Concentric sweep signals
+            const maxSweepRadius = Math.max(width, height);
+            const sweepSpeed = 2;
+            const activeSweepRadius = (frameCount * sweepSpeed) % maxSweepRadius;
+
+            ctx.strokeStyle = `rgba(16, 185, 129, ${Math.max(0, 1 - (activeSweepRadius / maxSweepRadius)) * 0.15})`;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(radarAnchorX, radarAnchorY, activeSweepRadius, 0, Math.PI, false);
+            ctx.stroke();
+
+            // Draw radar device origin point
+            ctx.fillStyle = '#6366f1';
+            ctx.beginPath();
+            ctx.arc(radarAnchorX, radarAnchorY, 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw anchor wave pulse halo
+            ctx.strokeStyle = 'rgba(99, 102, 241, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(radarAnchorX, radarAnchorY, 6 + Math.sin(frameCount * 0.1) * 3, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // UPDATE MODALITY MATHEMATICS & RENDER
+            if (simMode === 'gait') {
+                // Gait mode: simulated user walks side-to-side inside bedroom area
+                document.getElementById('telemetryState').textContent = 'Steady Stride';
+                document.getElementById('telemetryState').className = 'text-emerald-400 font-bold uppercase';
+                document.getElementById('fallAlert').classList.add('hidden');
+
+                walkPhase += 0.03;
+                targetX = (width / 2) + Math.sin(walkPhase) * 60;
+                targetY = height - 55 + Math.sin(frameCount * 0.06) * 2; // subtle bobbing
+
+                // Draw gait trajectory historical line
+                ctx.strokeStyle = 'rgba(16, 185, 129, 0.15)';
+                ctx.setLineDash([2, 4]);
+                ctx.beginPath();
+                ctx.moveTo((width / 2) - 60, height - 40);
+                ctx.lineTo((width / 2) + 60, height - 40);
+                ctx.stroke();
+                ctx.setLineDash([]); // Reset
+
+                // Update skeleton relative node coordinates based on walking targets
+                skeletonPoints.forEach((point, i) => {
+                    let ox = 0;
+                    let oy = 0;
+
+                    if (point.name === 'head') { ox = 0; oy = -40; }
+                    else if (point.name === 'spine') { ox = 0; oy = -20; }
+                    else if (point.name === 'shoulder_l') { ox = -12; oy = -25 + Math.sin(frameCount * 0.08) * 1.5; }
+                    else if (point.name === 'shoulder_r') { ox = 12; oy = -25 - Math.sin(frameCount * 0.08) * 1.5; }
+                    else if (point.name === 'hand_l') { ox = -18 + Math.sin(walkPhase * 2) * 5; oy = -5 + Math.cos(walkPhase * 2) * 3; }
+                    else if (point.name === 'hand_r') { ox = 18 - Math.sin(walkPhase * 2) * 5; oy = -5 - Math.cos(walkPhase * 2) * 3; }
+                    else if (point.name === 'knee_l') { ox = -8 + Math.sin(walkPhase) * 4; oy = 0; }
+                    else if (point.name === 'knee_r') { ox = 8 - Math.sin(walkPhase) * 4; oy = 0; }
+                    else if (point.name === 'foot_l') { ox = -10 + Math.sin(walkPhase) * 6; oy = 15 + Math.cos(walkPhase) * 4; }
+                    else if (point.name === 'foot_r') { ox = 10 - Math.sin(walkPhase) * 6; oy = 15 - Math.cos(walkPhase) * 4; }
+
+                    point.computedX = targetX + ox;
+                    point.computedY = targetY + oy;
+                });
+
+                // Connect skeletal joint lines to visually represent skeletal tracking
+                drawSkeletalConnections();
+
+            } else if (simMode === 'vitals') {
+                // Vital signs mode: simulated resident is still/resting (e.g. in bed)
+                document.getElementById('telemetryState').textContent = 'Sleep Bio-Feed Active';
+                document.getElementById('telemetryState').className = 'text-indigo-400 font-bold uppercase';
+                document.getElementById('fallAlert').classList.add('hidden');
+
+                // Constant static target position
+                targetX = width / 2;
+                targetY = height - 55;
+
+                // Subtle vital sign motion simulations (breathing expansion)
+                let respirationFactor = Math.sin(frameCount * 0.05) * 2.5;
+
+                skeletonPoints.forEach(point => {
+                    let ox = 0;
+                    let oy = 0;
+
+                    if (point.name === 'head') { ox = 0; oy = -30; }
+                    else if (point.name === 'spine') { ox = 0; oy = -10; }
+                    else if (point.name === 'shoulder_l') { ox = -14 - respirationFactor; oy = -15; }
+                    else if (point.name === 'shoulder_r') { ox = 14 + respirationFactor; oy = -15; }
+                    else if (point.name === 'hand_l') { ox = -18; oy = 5; }
+                    else if (point.name === 'hand_r') { ox = 18; oy = 5; }
+                    else if (point.name === 'knee_l') { ox = -8; oy = 15; }
+                    else if (point.name === 'knee_r') { ox = 8; oy = 15; }
+                    else if (point.name === 'foot_l') { ox = -10; oy = 30; }
+                    else if (point.name === 'foot_r') { ox = 10; oy = 30; }
+
+                    point.computedX = targetX + ox;
+                    point.computedY = targetY + oy;
+                });
+
+                drawSkeletalConnections();
+
+                // Draw heartbeat waveform visual feedback panel overlaid on chest spine coordinate
+                ctx.strokeStyle = 'rgba(99, 102, 241, 0.7)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                
+                const waveStartX = targetX - 45;
+                const waveStartY = targetY - 45;
+                ctx.moveTo(waveStartX, waveStartY);
+                
+                // Draw simulated medical heart waveform pattern
+                for (let px = 0; px < 90; px++) {
+                    let py = 0;
+                    let pulsePhase = (px + frameCount * 3) % 90;
+
+                    // QRS complex spikes simulating standard ECG readings
+                    if (pulsePhase > 40 && pulsePhase < 43) {
+                        py = -15; 
+                    } else if (pulsePhase >= 43 && pulsePhase < 46) {
+                        py = 8;
+                    } else if (pulsePhase >= 48 && pulsePhase < 54) {
+                        py = -3; // T wave
+                    }
+                    ctx.lineTo(waveStartX + px, waveStartY + py);
+                }
+                ctx.stroke();
+
+                // Overlaid live heart rate metrics on screen
+                ctx.fillStyle = '#818cf8';
+                ctx.font = 'bold 9px monospace';
+                ctx.fillText(`HR: ${heartRate} BPM`, targetX - 40, targetY - 55);
+
+            } else if (simMode === 'fall') {
+                // Fall mode: simulated resident falls down quickly
+                document.getElementById('telemetryState').textContent = 'Critical Fall Alert';
+                document.getElementById('telemetryState').className = 'text-rose-500 font-bold uppercase animate-pulse';
+
+                // Target represents a fallen/prone figure layout at floor height
+                targetX = width / 2;
+                targetY = height - 25;
+
+                skeletonPoints.forEach(point => {
+                    let ox = 0;
+                    let oy = 0;
+
+                    // Alter coordinates coordinates representing a body layout horizontal on ground floor
+                    if (point.name === 'head') { ox = -45; oy = 5; }
+                    else if (point.name === 'spine') { ox = -15; oy = 5; }
+                    else if (point.name === 'shoulder_l') { ox = -30; oy = -2; }
+                    else if (point.name === 'shoulder_r') { ox = -30; oy = 12; }
+                    else if (point.name === 'hand_l') { ox = -10; oy = -8; }
+                    else if (point.name === 'hand_r') { ox = -5; oy = 15; }
+                    else if (point.name === 'knee_l') { ox = 15; oy = 2; }
+                    else if (point.name === 'knee_r') { ox = 20; oy = 8; }
+                    else if (point.name === 'foot_l') { ox = 40; oy = 5; }
+                    else if (point.name === 'foot_r') { ox = 45; oy = 10; }
+
+                    point.computedX = targetX + ox;
+                    point.computedY = targetY + oy;
+                });
+
+                drawSkeletalConnections('rgba(239, 68, 68, 0.4)', 'rgba(239, 68, 68, 0.9)');
+            }
+
+            // Draw coordinate reflection points themselves
+            skeletonPoints.forEach(point => {
+                let col = 'rgba(16, 185, 129, 0.85)'; // Default emerald
+                if (simMode === 'vitals') col = 'rgba(99, 102, 241, 0.85)'; // Indigo
+                if (simMode === 'fall') col = 'rgba(239, 68, 68, 0.9)'; // Rose
+
+                ctx.fillStyle = col;
+                ctx.beginPath();
+                ctx.arc(point.computedX, point.computedY, point.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Small scanning coordinate numbers next to joint nodes to represent the AI processing
+                ctx.fillStyle = 'rgba(255,255,255,0.25)';
+                ctx.font = '5px monospace';
+                ctx.fillText(`[Z_COORD:${Math.round(point.computedX * 0.1)},${Math.round(point.computedY * 0.1)}]`, point.computedX + 6, point.computedY + 2);
+            });
+
+            requestAnimationFrame(drawRadarSimulation);
+        }
+
+        function drawSkeletalConnections(lineColor, dotColor) {
+            ctx.strokeStyle = lineColor || 'rgba(16, 185, 129, 0.25)';
+            ctx.lineWidth = 1.5;
+
+            // Connect lines between specific joint coordinates
+            const connections = [
+                ['head', 'spine'],
+                ['spine', 'shoulder_l'],
+                ['spine', 'shoulder_r'],
+                ['shoulder_l', 'hand_l'],
+                ['shoulder_r', 'hand_r'],
+                ['spine', 'knee_l'],
+                ['spine', 'knee_r'],
+                ['knee_l', 'foot_l'],
+                ['knee_r', 'foot_r']
+            ];
+
+            connections.forEach(([fromName, toName]) => {
+                const fromPt = skeletonPoints.find(p => p.name === fromName);
+                const toPt = skeletonPoints.find(p => p.name === toName);
+
+                if (fromPt && toPt) {
+                    ctx.beginPath();
+                    ctx.moveTo(fromPt.computedX, fromPt.computedY);
+                    ctx.lineTo(toPt.computedX, toPt.computedY);
+                    ctx.stroke();
+                }
+            });
+        }
+
+        // Setup interaction control buttons for the simulator panel
+        const btnGait = document.getElementById('btn-mode-gait');
+        const btnVitals = document.getElementById('btn-mode-vitals');
+        const btnFall = document.getElementById('btn-mode-fall');
+        const fallAlert = document.getElementById('fallAlert');
+
+        function setSimMode(targetMode) {
+            simMode = targetMode;
+            
+            // Toggle active classes on action trigger
+            [btnGait, btnVitals, btnFall].forEach(btn => {
+                btn.className = "text-[10px] font-bold py-2 bg-slate-950 hover:bg-indigo-600 text-slate-400 hover:text-white rounded border border-slate-850 transition";
+            });
+
+            if (targetMode === 'gait') {
+                btnGait.className = "text-[10px] font-bold py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded border border-indigo-500/20 transition";
+                fallAlert.classList.add('hidden');
+            } else if (targetMode === 'vitals') {
+                btnVitals.className = "text-[10px] font-bold py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded border border-indigo-500/20 transition";
+                fallAlert.classList.add('hidden');
+            } else if (targetMode === 'fall') {
+                btnFall.className = "text-[10px] font-bold py-2 bg-rose-600 hover:bg-rose-500 text-white rounded border border-rose-500/20 transition";
+                fallAlert.classList.remove('hidden');
+            }
+        }
+
+        btnGait.addEventListener('click', () => setSimMode('gait'));
+        btnVitals.addEventListener('click', () => setSimMode('vitals'));
+        btnFall.addEventListener('click', () => setSimMode('fall'));
+
+        // Handle dynamically updating size changes on browser viewport scaling
+        window.addEventListener('resize', () => {
+            initCanvas();
+        });
+
+
+        // DYNAMIC INTAKE FORM CONTROLLER
+        function selectFormProfile(profile) {
+            document.getElementById('selectedProfile').value = profile;
+
+            // Reset selection style parameters across all profile options
+            ['partner', 'investor', 'candidate', 'grant'].forEach(p => {
+                const btn = document.getElementById(`profile-${p}`);
+                btn.className = "p-4 rounded-xl border text-left transition bg-slate-950 border-slate-850 text-slate-400";
+            });
+
+            // Set chosen selection target glow highlighted
+            const selectedBtn = document.getElementById(`profile-${profile}`);
+            selectedBtn.className = "p-4 rounded-xl border text-left transition bg-indigo-950/20 border-indigo-500/40 text-indigo-300";
+
+            // Dynamically alter labels and placeholder parameters depending on user target choice
+            const dynamicLabel = document.getElementById('dynamic-field-label');
+            const dynamicInput = document.getElementById('form-dynamic');
+
+            if (profile === 'partner') {
+                dynamicLabel.textContent = "Clinical Care Beds / Target Ward Count";
+                dynamicInput.placeholder = "e.g. 50 beds";
+                dynamicInput.required = true;
+            } else if (profile === 'investor') {
+                dynamicLabel.textContent = "Estimated Invest Investment Target Range";
+                dynamicInput.placeholder = "e.g. £100k - £500k";
+                dynamicInput.required = true;
+            } else if (profile === 'candidate') {
+                dynamicLabel.textContent = "Primary Engineering / Specialty Domain";
+                dynamicInput.placeholder = "e.g. Digital Signal Processing";
+                dynamicInput.required = true;
+            } else if (profile === 'grant') {
+                dynamicLabel.textContent = "Grant Funding / Allocation Capacity";
+                dynamicInput.placeholder = "e.g. £250,000";
+                dynamicInput.required = true;
+            }
+        }
+
+        function handleFormSubmission(event) {
+            event.preventDefault();
+
+            const profile = document.getElementById('selectedProfile').value;
+            const name = document.getElementById('form-name').value;
+            const textEl = document.getElementById('success-text');
+
+            // Setup targeted success summaries dynamically
+            if (profile === 'partner') {
+                textEl.textContent = `Thank you, ${name}. Our clinical deployment lead will review your virtual ward metrics and dispatch our complete Aetherics Pilot Program technical requirements package.`;
+            } else if (profile === 'investor') {
+                textEl.textContent = `Thank you, ${name}. An executive partner from Aethera Labs will establish a secure connection, dispatch our Year-5 audited model forecasts, and provide your password key for the investor data room.`;
+            } else if (profile === 'candidate') {
+                textEl.textContent = `Thank you, ${name}. Our systems engineering team will review your specialty experience and contact you for an initial technical panel discussion shortly.`;
+            } else if (profile === 'grant') {
+                textEl.textContent = `Thank you, ${name}. Our R&D coordinator will submit our compliance certifications, project roadmap outline, and previous trial validations.`;
+            }
+
+            // Show success alert, reset form inputs
+            document.getElementById('formSuccessMessage').classList.remove('hidden');
+            document.getElementById('intakeForm').reset();
+        }
+
+        // Initialize script parameters on load
+        window.onload = function() {
+            initCanvas();
+            drawRadarSimulation();
+            
+            // Set initial state defaults
+            setSimMode('gait');
+            selectFormProfile('partner');
+        }
+    </script>
+</body>
+</html>
