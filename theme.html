@@ -1,3 +1,1151 @@
-<html>
-  
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth h-full bg-stone-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethera Labs — Aetherics Wave Physics R&D</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Styled <a> favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%234f46e5%22/><text y=%2272%22 x=%2224%22 fill=%22white%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2268%22>&lt;a&gt;</text></svg>">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#FAF9F6', /* Soft cream base */
+                            100: '#F5F4F0',
+                            200: '#E7E5E0',
+                        },
+                        amber: {
+                            50: '#FFFDF5',
+                            100: '#FEF9E6',
+                            200: '#FDF0C3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        .glow-soft-indigo {
+            box-shadow: 0 10px 40px -10px rgba(79, 70, 229, 0.06);
+        }
+        .glow-soft-amber {
+            box-shadow: 0 10px 40px -10px rgba(245, 158, 11, 0.04);
+        }
+        .pulse-wave {
+            animation: pulseWave 4s infinite linear;
+        }
+        @keyframes pulseWave {
+            0% { transform: scale(0.98); opacity: 0.3; }
+            50% { transform: scale(1.02); opacity: 0.6; }
+            100% { transform: scale(0.98); opacity: 0.3; }
+        }
+        /* Engineering Grid Background */
+        .grid-blueprint {
+            background-size: 20px 20px;
+            background-image: linear-gradient(to right, rgba(79, 70, 229, 0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(79, 70, 229, 0.02) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="text-slate-700 font-sans antialiased min-h-full flex flex-col selection:bg-indigo-100 selection:text-indigo-900 bg-stone-50/40 grid-blueprint">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200/60 px-4 py-3 md:px-8 shadow-xs">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <span class="p-2 bg-indigo-50/70 text-indigo-600 rounded-lg border border-indigo-100 group-hover:border-indigo-300 transition-all duration-300">
+                    <span class="font-mono font-bold text-lg leading-none select-none">&lt;a&gt;</span>
+                </span>
+                <div>
+                    <span class="text-lg font-extrabold tracking-tight text-slate-800 block">
+                        Aethera<span class="text-indigo-600 font-mono text-sm">&lt;labs&gt;</span>
+                    </span>
+                    <span class="text-[9px] text-indigo-500 font-mono tracking-widest uppercase block -mt-1">60GHz Wave Physics Studio</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-500">
+                <a href="#lab-bench" class="hover:text-slate-800 transition">Interactive Bench</a>
+                <a href="#the-prototype" class="hover:text-slate-800 transition">The Prototype</a>
+                <a href="#the-product" class="hover:text-slate-800 transition">Aetherics Suite</a>
+                <a href="#the-science" class="hover:text-slate-800 transition">Physics Core</a>
+                <a href="#join-coalition" class="hover:text-slate-800 transition font-semibold text-indigo-600">Secure Access</a>
+            </div>
+
+            <!-- Header Action Button -->
+            <div>
+                <a href="#join-coalition" class="text-xs font-semibold px-4.5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition-all duration-300 shadow-sm">
+                    Strategic Access
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO INTRO & LABORATORY PROTOTYPING SUITE -->
+    <header class="relative overflow-hidden py-10 lg:py-16 border-b border-stone-200/60 bg-gradient-to-b from-stone-50 via-stone-100/30 to-stone-200/10">
+        <!-- Soft Background Ambient Glows -->
+        <div class="absolute top-10 left-10 w-96 h-96 bg-indigo-200/15 rounded-full blur-3xl pointer-events-none pulse-wave"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-amber-200/15 rounded-full blur-3xl pointer-events-none pulse-wave"></div>
+
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 border border-amber-200 text-amber-800 rounded-full text-xs font-mono font-bold tracking-wide">
+                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                    STAGE-0 R&D PORTAL — UNDER DEVELOPMENT
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
+                    Wave Physics. Built in the Labs. <br class="hidden sm:block"/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-600">Preserved on the Ward.</span>
+                </h1>
+                <p class="text-sm sm:text-base text-slate-500 leading-relaxed max-w-2xl mx-auto">
+                    Aethera&lt;labs&gt; is actively recruiting partners, research collaborators, investors, and engineers. We design physical, high-frequency mmWave transceivers and skeletal tracking algorithms. Our product, **Aetherics**, replaces privacy-invading home cameras with absolute, wave-reflected peace of mind.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center pt-2">
+                    <a href="#lab-bench" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg text-sm transition shadow-md">
+                        Step to the R&D Bench &rarr;
+                    </a>
+                    <a href="#join-coalition" class="px-5 py-3 bg-white hover:bg-stone-100 text-slate-600 font-semibold rounded-lg text-sm transition border border-stone-200 shadow-xs">
+                        Join as Collaborator/Investor
+                    </a>
+                </div>
+            </div>
+
+            <!-- THE INTERACTIVE LAB WORKBENCH -->
+            <section id="lab-bench" class="mt-12 bg-white border border-stone-200/70 p-5 rounded-2xl shadow-xl relative glow-soft-indigo grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Watermark label -->
+                <div class="absolute top-3 right-5 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+                    <span class="text-[9px] font-mono font-bold text-slate-400 tracking-wider">AETHERA LAB_STATION_04</span>
+                </div>
+
+                <!-- LEFT SIDE: BENCH CONTROLS, SCHEMATIC BUILDER -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-6 bg-stone-50/70 p-5 rounded-xl border border-stone-200/60">
+                    <div class="space-y-2">
+                        <span class="text-[10px] font-mono font-bold text-indigo-600 uppercase tracking-widest">Active Engineer Tuning Console</span>
+                        <h3 class="text-lg font-extrabold text-slate-800 tracking-tight">Wave Anchor v1.2 Prototype</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Simulate the coupling and tuning process of the physical Aetherics hardware node. Calibrate the transceiver arrays, heat up solder joints, and monitor waves on the live laboratory scope.
+                        </p>
+                    </div>
+
+                    <!-- Schematic Coupling Checkpoints -->
+                    <div class="space-y-3">
+                        <div class="text-[9px] font-mono uppercase tracking-wider text-slate-400 font-bold border-b border-stone-200 pb-1">
+                            Engineers Calibration Tasks:
+                        </div>
+                        
+                        <!-- Task 1 -->
+                        <button id="task-transceiver" class="w-full text-left p-3 rounded-lg border bg-white border-indigo-200 transition-all text-xs flex justify-between items-center group">
+                            <div>
+                                <span class="font-bold text-slate-800 block">60GHz Antenna Arrays</span>
+                                <span class="text-[10px] text-slate-400 block">Tune peak transceiver impedance</span>
+                            </div>
+                            <span id="badge-task-transceiver" class="text-[9px] bg-indigo-50 text-indigo-600 border border-indigo-100 font-mono px-2 py-0.5 rounded font-bold uppercase">Ready</span>
+                        </button>
+
+                        <!-- Task 2 -->
+                        <button id="task-waveguide" class="w-full text-left p-3 rounded-lg border bg-white border-stone-200 hover:border-indigo-200 transition-all text-xs flex justify-between items-center group">
+                            <div>
+                                <span class="font-bold text-slate-800 block">Solder & Couple Waveguides</span>
+                                <span class="text-[10px] text-slate-400 block">Mount the primary RF dielectric shielding</span>
+                            </div>
+                            <span id="badge-task-waveguide" class="text-[9px] bg-stone-100 text-slate-400 font-mono px-2 py-0.5 rounded font-bold uppercase">Incomplete</span>
+                        </button>
+
+                        <!-- Task 3 -->
+                        <button id="task-filter" class="w-full text-left p-3 rounded-lg border bg-white border-stone-200 hover:border-indigo-200 transition-all text-xs flex justify-between items-center group">
+                            <div>
+                                <span class="font-bold text-slate-800 block">Gupta Noise Filtering Core</span>
+                                <span class="text-[10px] text-slate-400 block">Deploy edge point-cloud compiler</span>
+                            </div>
+                            <span id="badge-task-filter" class="text-[9px] bg-stone-100 text-slate-400 font-mono px-2 py-0.5 rounded font-bold uppercase">Locked</span>
+                        </button>
+                    </div>
+
+                    <!-- Interactive Instrument Knobs & Readouts -->
+                    <div class="bg-white p-4 rounded-xl border border-stone-200/50 space-y-4">
+                        <div class="flex justify-between items-center text-[10px] font-mono uppercase text-slate-500 font-semibold">
+                            <span>Oscilloscope Controls:</span>
+                            <span class="text-amber-600 font-bold" id="scope-frequency-label">60.2 GHz Sweep</span>
+                        </div>
+                        
+                        <div class="space-y-1">
+                            <label class="text-[10px] text-slate-400 font-mono block">Waveform Frequency Range</label>
+                            <input id="bench-freq-slider" type="range" min="55" max="65" value="60" class="w-full accent-indigo-500 h-1 bg-stone-200 rounded-lg appearance-none cursor-pointer" />
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 text-center">
+                            <div class="bg-stone-50 border border-stone-100 p-2 rounded">
+                                <span class="text-[9px] text-slate-400 font-mono block uppercase">Phase Match</span>
+                                <span class="text-xs font-bold text-slate-800 font-mono" id="bench-phase-value">98.4%</span>
+                            </div>
+                            <div class="bg-stone-50 border border-stone-100 p-2 rounded">
+                                <span class="text-[9px] text-slate-400 font-mono block uppercase">RF Output Power</span>
+                                <span class="text-xs font-bold text-emerald-600 font-mono">14.8 dBm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: THE PHYSICAL BENCH LAB VISUALIZER (CANVAS) -->
+                <div class="lg:col-span-7 flex flex-col justify-between space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-800 font-mono uppercase tracking-wider">Device Test-Bed Monitor</h4>
+                            <p class="text-[10px] text-slate-400">Click elements on the device prototype or use the controls to simulate R&D actions.</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <span id="lab-indicator" class="text-[9px] font-mono px-2 py-0.5 rounded font-bold bg-amber-50 text-amber-700 border border-amber-100 uppercase animate-pulse">Setup Mode</span>
+                        </div>
+                    </div>
+
+                    <!-- Prototype Testing Workspace Canvas -->
+                    <div class="relative bg-slate-900 rounded-xl overflow-hidden aspect-[16/10] shadow-inner flex flex-col border border-slate-950">
+                        <canvas id="benchCanvas" class="flex-1 w-full h-full cursor-crosshair"></canvas>
+                        
+                        <!-- Oscilloscope Screen Overlay -->
+                        <div class="absolute bottom-3 left-3 bg-black/90 p-3 rounded-lg border border-slate-800 font-mono text-[9px] text-indigo-400 space-y-1.5 z-20 w-48 shadow-lg">
+                            <div class="flex items-center justify-between text-indigo-300 font-bold border-b border-indigo-900/50 pb-1 mb-1">
+                                <span class="flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-ping"></span>
+                                    SCOPE READOUT
+                                </span>
+                                <span class="text-[8px] text-slate-500">60GHz SWEEP</span>
+                            </div>
+                            <div class="flex justify-between"><span>SWEEP RATE:</span> <span class="text-slate-200">120 Hz</span></div>
+                            <div class="flex justify-between"><span>REFLECTIONS:</span> <span class="text-slate-200" id="scope-reflections">Active</span></div>
+                            <div class="flex justify-between"><span>COORD STREAM:</span> <span class="text-emerald-400 font-bold" id="scope-status">Locked</span></div>
+                            <!-- Small Canvas Waveform inside the scope overlay -->
+                            <canvas id="scopeWave" class="w-full h-8 mt-1 border border-indigo-950/80 bg-slate-950/70 rounded"></canvas>
+                        </div>
+
+                        <!-- Workbench Assembly Tooltip Overlay -->
+                        <div id="benchTooltip" class="absolute hidden bg-white text-slate-800 p-2.5 rounded-lg border border-stone-200 text-[10px] shadow-xl z-30 pointer-events-none max-w-xs">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Lab Bench Instruction Box -->
+                    <div class="bg-amber-50/50 border border-amber-200/60 p-3 rounded-xl flex items-start gap-3">
+                        <span class="p-1.5 bg-amber-100 text-amber-800 rounded-lg text-xs font-mono font-bold">R&D</span>
+                        <div class="space-y-0.5">
+                            <h5 class="text-xs font-bold text-amber-800">Tuning & Assembly Instructions</h5>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">
+                                Change the <strong>Waveform Frequency</strong> slider to watch the electromagnetic field expand on the chip diagram. Connect the waveguides to verify how directional mmWave beams pass through structural partitions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </header>
+
+    <!-- SECTION: THE PROTOTYPE EXPLODED SPECS -->
+    <section id="the-prototype" class="py-16 border-b border-stone-200/60 bg-white">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <h2 class="text-xs font-bold text-indigo-600 font-mono tracking-widest uppercase">The Physical Craftsmanship</h2>
+                <p class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">The Anatomy of an Aetherics Node</p>
+                <p class="text-xs md:text-sm text-slate-500">Unlike flat software models, we are building deep tech. Our physical modules are engineered to operate silently in background spaces, crafted to resemble lifestyle pieces rather than sterile clinical hardware.</p>
+            </div>
+
+            <!-- 4-Grid Component Explorer -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Comp 1 -->
+                <div class="p-5 bg-stone-50/60 border border-stone-200/60 rounded-xl space-y-3 shadow-xs">
+                    <span class="inline-block p-2 bg-indigo-50 text-indigo-600 rounded-lg font-mono text-xs font-bold border border-indigo-100">01</span>
+                    <h4 class="text-sm font-bold text-slate-800">Planar Patch Arrays</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Custom-etched microstrip patches tuned to 60GHz. These transmit the continuous frequency modulated (FMCW) wave sweeps that measure distances and reflections down to the sub-millimeter.
+                    </p>
+                </div>
+
+                <!-- Comp 2 -->
+                <div class="p-5 bg-stone-50/60 border border-stone-200/60 rounded-xl space-y-3 shadow-xs">
+                    <span class="inline-block p-2 bg-indigo-50 text-indigo-600 rounded-lg font-mono text-xs font-bold border border-indigo-100">02</span>
+                    <h4 class="text-sm font-bold text-slate-800">Local Solder Coupling</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Precision impedance-matched RF coupling. We use low-loss dielectric substrates to maximize beam gain through plaster, drywall partitions, and thick winter bedding.
+                    </p>
+                </div>
+
+                <!-- Comp 3 -->
+                <div class="p-5 bg-stone-50/60 border border-stone-200/60 rounded-xl space-y-3 shadow-xs">
+                    <span class="inline-block p-2 bg-indigo-50 text-indigo-600 rounded-lg font-mono text-xs font-bold border border-indigo-100">03</span>
+                    <h4 class="text-sm font-bold text-slate-800">On-Chip Neural Core</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        No cloud required. Signal filters extract coordinate points directly at the edge, converting high-volume electromagnetic reflection data into anonymized, private coordinate maps.
+                    </p>
+                </div>
+
+                <!-- Comp 4 -->
+                <div class="p-5 bg-stone-50/60 border border-stone-200/60 rounded-xl space-y-3 shadow-xs">
+                    <span class="inline-block p-2 bg-indigo-50 text-indigo-600 rounded-lg font-mono text-xs font-bold border border-indigo-100">04</span>
+                    <h4 class="text-sm font-bold text-slate-800">Danish Oak Wood Shell</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Rather than hospital-grade white plastic, our sensors are encased in sustainable, FSC-certified Danish Oak covers, allowing them to blend beautifully into any home environment.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: THE LIVE WARD SIMULATION -->
+    <section id="the-product" class="py-16 md:py-20 border-b border-stone-200/60 bg-stone-50/30">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Graphic representation of the mmWave node mesh -->
+            <div class="lg:col-span-5 order-last lg:order-first">
+                <div class="border border-stone-200 bg-white p-5 rounded-2xl glow-soft-indigo space-y-6">
+                    <div class="flex justify-between items-center border-b border-stone-100 pb-3">
+                        <span class="text-[10px] font-mono font-bold text-indigo-600 uppercase tracking-widest">AETHERICS MESH TOPOLOGY</span>
+                        <span class="text-[9px] text-slate-400 font-mono">Gupta Privacy Shield</span>
+                    </div>
+
+                    <!-- Ward Telemetry Canvas Map -->
+                    <div class="relative w-full aspect-square bg-stone-50 rounded-lg flex flex-col items-center justify-center border border-stone-200/60 overflow-hidden shadow-inner">
+                        <canvas id="radarCanvas" class="w-full h-full cursor-crosshair"></canvas>
+
+                        <!-- Live clinical state tag inside ward canvas -->
+                        <div class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-xs p-2.5 rounded-lg border border-stone-200 text-[9px] font-mono space-y-0.5 shadow-sm">
+                            <div class="text-indigo-600 font-bold flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-ping"></span>
+                                Active Node Mesh Network
+                            </div>
+                            <div class="text-slate-500">Live Frequency: <span class="text-slate-800 font-bold">60GHz FMCW</span></div>
+                            <div class="text-slate-500">Target State: <span id="telemetryState" class="text-emerald-600 font-bold uppercase">Steady Gait</span></div>
+                        </div>
+
+                        <!-- Fall alert visual banner -->
+                        <div id="fallAlert" class="absolute inset-0 bg-rose-500/10 border-2 border-rose-500 animate-pulse flex items-center justify-center hidden pointer-events-none z-30">
+                            <span class="bg-rose-600 text-white text-[10px] font-mono font-bold px-3 py-1.5 rounded-md shadow-lg uppercase tracking-widest">
+                                Critical Fall Event Tracked
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Controls -->
+                    <div class="space-y-3 bg-stone-50 p-3 rounded-xl border border-stone-200/60">
+                        <div class="flex justify-between items-center text-[10px] font-mono uppercase text-slate-500 font-bold">
+                            <span>Virtual Patient Simulation:</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button id="btn-mode-gait" class="text-[9px] font-bold py-2 bg-indigo-600 text-white rounded border border-indigo-500/20 transition">
+                                Walk (Gait)
+                            </button>
+                            <button id="btn-mode-vitals" class="text-[9px] font-bold py-2 bg-white hover:bg-stone-100 text-slate-500 rounded border border-stone-200 transition">
+                                Sleep (Vitals)
+                            </button>
+                            <button id="btn-mode-fall" class="text-[9px] font-bold py-2 bg-white hover:bg-stone-100 text-slate-500 rounded border border-stone-200 transition">
+                                Fall Incident
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deep science explanatory copy -->
+            <div class="lg:col-span-7 space-y-6">
+                <h2 class="text-xs font-bold text-indigo-600 font-mono tracking-widest uppercase">The Deployment Target</h2>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight">Translating R&D into Continuous Ward Safety.</h3>
+                
+                <p class="text-slate-500 text-xs md:text-sm leading-relaxed font-normal">
+                    Once calibrated on our laboratory test bench, the Aetherics transceivers are deployed in clinical environments. By networking a Master Anchor on the wall with two passive satellite Beacons, our algorithms can extract precise, 3D coordinate point skeletons of people inside the space.
+                </p>
+
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0 shadow-sm">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h4 class="text-slate-800 font-bold text-sm">Gait & Balance Assessment</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed mt-1">We measure physical pacing down to the millimeter per second. Slippage, gait asymmetry, and stride length variation are tracked continuously to forecast fall incidents weeks before they happen.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0 shadow-sm">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h4 class="text-slate-800 font-bold text-sm">Heart-Rate & Respiration Extraction</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed mt-1">Our transceivers capture the sub-millimeter thoracic micro-motions of your chest as you breathe. It allows us to monitor sleep quality and detect cardiac changes completely hands-free.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION: THE STRATEGIC COALITION INTAKE -->
+    <section id="join-coalition" class="py-16 bg-gradient-to-b from-stone-50/40 to-stone-100/30">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-xl relative glow-soft-indigo">
+                
+                <!-- Intake Form Header -->
+                <div class="p-6 bg-stone-50 border-b border-stone-200/60 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 tracking-tight">Active Recruitment & Partnership Portal</h3>
+                        <p class="text-xs text-slate-500 mt-1">Are you an investor, clinical trial site, grant provider, or digital signal processing engineer? Begin the dialog below.</p>
+                    </div>
+                    <span class="text-[10px] bg-indigo-50 text-indigo-600 border border-indigo-100 rounded font-mono px-3 py-1 font-bold">
+                        Aethera R&D Link
+                    </span>
+                </div>
+
+                <div class="p-6 md:p-8">
+                    <!-- Dynamic Stakeholder Selection Buttons -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        <button type="button" onclick="selectFormProfile('partner')" id="profile-partner" class="p-4 rounded-xl border text-left transition bg-indigo-50/40 border-indigo-300 text-indigo-700 font-medium">
+                            <span class="block text-xs font-bold uppercase tracking-wider font-mono">&lt;clinical&gt;</span>
+                            <span class="block text-[10px] opacity-75 mt-1">NHS & Trial Sites</span>
+                        </button>
+                        <button type="button" onclick="selectFormProfile('investor')" id="profile-investor" class="p-4 rounded-xl border text-left transition bg-stone-50/50 border-stone-200/80 text-slate-500">
+                            <span class="block text-xs font-bold uppercase tracking-wider font-mono">&lt;investor&gt;</span>
+                            <span class="block text-[10px] opacity-75 mt-1">VC / Angels</span>
+                        </button>
+                        <button type="button" onclick="selectFormProfile('candidate')" id="profile-candidate" class="p-4 rounded-xl border text-left transition bg-stone-50/50 border-stone-200/80 text-slate-500">
+                            <span class="block text-xs font-bold uppercase tracking-wider font-mono">&lt;talent&gt;</span>
+                            <span class="block text-[10px] opacity-75 mt-1">DSP / RF Staff</span>
+                        </button>
+                        <button type="button" onclick="selectFormProfile('grant')" id="profile-grant" class="p-4 rounded-xl border text-left transition bg-stone-50/50 border-stone-200/80 text-slate-500">
+                            <span class="block text-xs font-bold uppercase tracking-wider font-mono">&lt;grant&gt;</span>
+                            <span class="block text-[10px] opacity-75 mt-1">SBRI & Innovate UK</span>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Intake Fields -->
+                    <form id="intakeForm" class="space-y-6" onsubmit="handleFormSubmission(event)">
+                        <input type="hidden" id="selectedProfile" name="selectedProfile" value="partner">
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="text-xs text-slate-600 font-semibold block mb-2">First & Last Name</label>
+                                <input required type="text" id="form-name" class="w-full bg-stone-50/50 border border-stone-200 rounded-lg p-3 text-xs focus:border-indigo-400 focus:bg-white outline-none text-slate-800 transition"/>
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-600 font-semibold block mb-2">Professional Email Address</label>
+                                <input required type="email" id="form-email" class="w-full bg-stone-50/50 border border-stone-200 rounded-lg p-3 text-xs focus:border-indigo-400 focus:bg-white outline-none text-slate-800 transition"/>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="text-xs text-slate-600 font-semibold block mb-2">Institution / Organization Name</label>
+                                <input required type="text" id="form-org" class="w-full bg-stone-50/50 border border-stone-200 rounded-lg p-3 text-xs focus:border-indigo-400 focus:bg-white outline-none text-slate-800 transition"/>
+                            </div>
+                            <div>
+                                <label id="dynamic-field-label" class="text-xs text-slate-600 font-semibold block mb-2">Target Bed Count / Pilot Capacity</label>
+                                <input type="text" id="form-dynamic" class="w-full bg-stone-50/50 border border-stone-200 rounded-lg p-3 text-xs focus:border-indigo-400 focus:bg-white outline-none text-slate-800 transition" placeholder="e.g. 50 beds"/>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-xs text-slate-600 font-semibold block mb-2">Technical Alignment / Message of Intent</label>
+                            <textarea required id="form-message" rows="4" class="w-full bg-stone-50/50 border border-stone-200 rounded-lg p-3 text-xs focus:border-indigo-400 focus:bg-white outline-none text-slate-800 transition" placeholder="Tell us how you would like to collaborate with Sanya Olu's wave physics team..."></textarea>
+                        </div>
+
+                        <!-- Submit Button with live confirmation message feedback -->
+                        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-stone-100">
+                            <span class="text-[10px] text-slate-400 font-mono">Host Secure Link: <strong class="text-slate-500">aetheralab.co.uk</strong></span>
+                            <button type="submit" class="w-full sm:w-auto px-6 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-md">
+                                Submit Collaboration Request
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Submission Success Notification Box (Initially Hidden) -->
+                    <div id="formSuccessMessage" class="hidden mt-6 bg-emerald-50 border border-emerald-200 p-5 rounded-xl flex items-start gap-4">
+                        <span class="p-2 bg-emerald-100 text-emerald-600 rounded-lg">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-800">Collaborator Request Transmitted</h4>
+                            <p id="success-text" class="text-xs text-slate-500 mt-1 leading-relaxed">Thank you. An engineering coordinator from Sanya Olu's wave physics R&D team will contact you to schedule an initial technical discovery session.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SEGMENT -->
+    <footer class="border-t border-stone-200 bg-white py-12 px-4 md:px-8 mt-auto">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="p-2 bg-indigo-50 text-indigo-600 rounded-lg border border-indigo-100">
+                        <span class="font-mono font-bold text-sm select-none">&lt;a&gt;</span>
+                    </span>
+                    <div>
+                        <span class="text-base font-extrabold text-slate-800 block">
+                            Aethera<span class="text-indigo-600 font-mono text-xs">&lt;labs&gt;</span>
+                        </span>
+                        <span class="text-[9px] text-indigo-500 font-mono tracking-wider uppercase block -mt-1">Future-Ready Wave Analytics</span>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Pioneering FMCW radar telemetry systems to preserve elderly dignity without the use of camera surveillance.
+                </p>
+            </div>
+
+            <!-- Footer links columns -->
+            <div>
+                <h5 class="text-xs font-mono font-bold text-slate-500 tracking-wider uppercase mb-4">R&D Frameworks</h5>
+                <ul class="space-y-2 text-xs text-slate-400 font-mono">
+                    <li class="hover:text-slate-600 transition">60GHz FMCW Antennas</li>
+                    <li class="hover:text-slate-600 transition">Skeletal Pose Mapping</li>
+                    <li class="hover:text-slate-600 transition">Dielectric Solder Coupling</li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="text-xs font-mono font-bold text-slate-500 tracking-wider uppercase mb-4">Platform Technology</h5>
+                <ul class="space-y-2 text-xs text-slate-400 font-mono">
+                    <li class="hover:text-slate-600 transition">Aetherics Virtual Wards</li>
+                    <li class="hover:text-slate-600 transition">Gupta Noise Core</li>
+                    <li class="hover:text-slate-600 transition">Point-Cloud Telemetry</li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="text-xs font-mono font-bold text-slate-500 tracking-wider uppercase mb-4">Corporate & Legal</h5>
+                <ul class="space-y-2 text-xs text-slate-400 font-mono">
+                    <li>Entity: <strong class="text-slate-600 font-sans">Aethera Labs Ltd</strong></li>
+                    <li>Site: <a href="https://aetheralab.co.uk" target="_blank" class="text-indigo-600 hover:underline">aetheralab.co.uk</a></li>
+                    <li>Code Class: <span class="text-slate-600 font-sans">UK R&D Focus</span></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto border-t border-stone-100 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+            <div>
+                &copy; 2026 Aethera Labs Ltd. All rights reserved. Registered in the United Kingdom.
+            </div>
+            <div class="flex gap-6 font-mono text-[10px]">
+                <a href="#" class="hover:text-slate-600">Privacy Protocols</a>
+                <a href="#" class="hover:text-slate-600">Ethics & Governance</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT WORKBENCH AND TELEMETRY MACHINE -->
+    <script>
+        // --- 1. THE DEVICE WORKBENCH SIMULATOR ---
+        const bCanvas = document.getElementById('benchCanvas');
+        const bCtx = bCanvas.getContext('2d');
+        const bTooltip = document.getElementById('benchTooltip');
+        const freqSlider = document.getElementById('bench-freq-slider');
+        const freqLabel = document.getElementById('scope-frequency-label');
+        const phaseValLabel = document.getElementById('bench-phase-value');
+        const indicator = document.getElementById('lab-indicator');
+
+        // Dynamic State configurations for the R&D Bench
+        let sweepFrequency = 60.0; // Current tuned GHz
+        let couplingProgress = 0.4; // 0 to 1 scaling of RF coupling
+        let isSolderingActive = false;
+        let selectedBenchComponent = null;
+
+        // Custom device component blueprints on the laboratory table
+        const deviceComponents = [
+            { id: 'pcb', name: 'PCB Dielectric Board', x: 120, y: 120, w: 220, h: 140, desc: 'High-frequency multilayer Teflon core optimized for 60GHz wave propagation.' },
+            { id: 'antenna_tx', name: 'Planar Transmitter Array', x: 140, y: 150, w: 40, h: 40, desc: '3 patch antennas emitting high-density FMCW wave grids.' },
+            { id: 'antenna_rx', name: 'Planar Receiver Array', x: 260, y: 150, w: 40, h: 40, desc: 'Dual-receiver aperture array capturing ambient phase reflection delay.' },
+            { id: 'mcu', name: 'Sanya-Core Processing Chip', x: 200, y: 210, w: 50, h: 35, desc: 'Runs local Gupta pose estimation model to filter out environment reflection artifacts.' },
+            { id: 'guide', name: 'Coupled RF Shield Guard', x: 195, y: 130, w: 60, h: 15, desc: 'Metal waveguide channeling electromagnetic sweep lobes into a directional beam.' }
+        ];
+
+        // Resize function for bench testbed
+        function initBenchCanvas() {
+            const rect = bCanvas.getBoundingClientRect();
+            bCanvas.width = rect.width;
+            bCanvas.height = rect.height;
+        }
+
+        // --- STREAMING_CHUNK:Drawing physical bench device elements... ---
+        function drawBenchSimulation() {
+            if (!bCanvas.width) return;
+            const w = bCanvas.width;
+            const h = bCanvas.height;
+
+            // Clear testbed frame
+            bCtx.fillStyle = '#0f172a'; // Deep laboratory workbench background
+            bCtx.fillRect(0, 0, w, h);
+
+            // Draw clean blueprints lines
+            bCtx.strokeStyle = 'rgba(79, 70, 229, 0.08)';
+            bCtx.lineWidth = 1;
+            for (let x = 0; x < w; x += 25) {
+                bCtx.beginPath(); bCtx.moveTo(x, 0); bCtx.lineTo(x, h); bCtx.stroke();
+            }
+            for (let y = 0; y < h; y += 25) {
+                bCtx.beginPath(); bCtx.moveTo(0, y); bCtx.lineTo(w, y); bCtx.stroke();
+            }
+
+            // Draw oscilloscope power supply connections
+            bCtx.strokeStyle = '#ef4444'; // Red positive jumper wire
+            bCtx.lineWidth = 3;
+            bCtx.beginPath();
+            bCtx.moveTo(0, h/2);
+            bCtx.bezierCurveTo(w/4, h/2 - 40, w/3, 80, 120, 130);
+            bCtx.stroke();
+
+            bCtx.strokeStyle = '#3b82f6'; // Blue negative ground jumper wire
+            bCtx.lineWidth = 3;
+            bCtx.beginPath();
+            bCtx.moveTo(0, h/2 + 30);
+            bCtx.bezierCurveTo(w/4, h/2 + 20, w/3, h - 80, 120, 240);
+            bCtx.stroke();
+
+            // Render Device Parts on the Solder Jig
+            deviceComponents.forEach(comp => {
+                const isHovered = (selectedBenchComponent === comp.id);
+
+                // Highlight selected or calibrated parts
+                if (isHovered) {
+                    bCtx.fillStyle = 'rgba(79, 70, 229, 0.15)';
+                    bCtx.strokeStyle = '#6366f1';
+                    bCtx.lineWidth = 2.5;
+                } else {
+                    bCtx.fillStyle = '#1e293b';
+                    bCtx.strokeStyle = '#334155';
+                    bCtx.lineWidth = 1.5;
+                }
+
+                // Draw base footprint outline of chip
+                bCtx.beginPath();
+                bCtx.roundRect(comp.x, comp.y, comp.w, comp.h, 6);
+                bCtx.fill();
+                bCtx.stroke();
+
+                // Specific Styling per physical components on board
+                if (comp.id === 'pcb') {
+                    bCtx.strokeStyle = '#0284c7';
+                    bCtx.lineWidth = 2;
+                    bCtx.strokeRect(comp.x + 5, comp.y + 5, comp.w - 10, comp.h - 10);
+                    // Draw gold plated tracks
+                    bCtx.strokeStyle = 'rgba(234, 179, 8, 0.2)';
+                    bCtx.beginPath();
+                    bCtx.moveTo(comp.x + 20, comp.y + 20);
+                    bCtx.lineTo(comp.x + 100, comp.y + 20);
+                    bCtx.lineTo(comp.x + 120, comp.y + 80);
+                    bCtx.stroke();
+                } else if (comp.id === 'antenna_tx' || comp.id === 'antenna_rx') {
+                    // Draw individual copper patch structures
+                    bCtx.fillStyle = '#eab308'; // Gold micro-strips
+                    bCtx.fillRect(comp.x + 10, comp.y + 8, 8, 24);
+                    bCtx.fillRect(comp.x + 22, comp.y + 8, 8, 24);
+                    
+                    // Wave expansion emanating from antennas based on slider frequency
+                    const wavePhase = (Date.now() / 250) % 5;
+                    bCtx.strokeStyle = 'rgba(99, 102, 241, 0.3)';
+                    bCtx.lineWidth = 1.5;
+                    for (let i = 1; i <= 3; i++) {
+                        bCtx.beginPath();
+                        bCtx.arc(comp.x + 20, comp.y + 20, (i * 12 + wavePhase * 3) * (sweepFrequency / 60), 0, Math.PI * 2);
+                        bCtx.stroke();
+                    }
+                } else if (comp.id === 'mcu') {
+                    bCtx.fillStyle = '#0f172a';
+                    bCtx.fillRect(comp.x + 8, comp.y + 8, comp.w - 16, comp.h - 16);
+                    bCtx.fillStyle = '#64748b';
+                    bCtx.font = '6px monospace';
+                    bCtx.fillText("GUPTA V1.2", comp.x + 10, comp.y + 20);
+                } else if (comp.id === 'guide') {
+                    // Coupled RF shielding visual
+                    bCtx.fillStyle = couplingProgress > 0.8 ? '#10b981' : '#f59e0b';
+                    bCtx.fillRect(comp.x, comp.y, comp.w, comp.h);
+                }
+
+                // Print physical component tag names directly on layout
+                bCtx.fillStyle = '#94a3b8';
+                bCtx.font = '8px monospace';
+                bCtx.fillText(comp.name, comp.x + 4, comp.y + comp.h - 6);
+            });
+
+            // Solder Iron tool visualization attached to mouse
+            if (isSolderingActive) {
+                bCtx.fillStyle = '#ef4444';
+                bCtx.beginPath();
+                bCtx.arc(w - 60, 40, 5, 0, Math.PI*2);
+                bCtx.fill();
+            }
+        }
+
+        // Check cursor collision triggers on R&D bench components
+        bCanvas.addEventListener('mousemove', function(e) {
+            const rect = bCanvas.getBoundingClientRect();
+            const mX = e.clientX - rect.left;
+            const mY = e.clientY - rect.top;
+
+            let hoveredComp = null;
+            // Scan backwards to select foreground items first
+            for (let i = deviceComponents.length - 1; i >= 0; i--) {
+                const comp = deviceComponents[i];
+                if (mX >= comp.x && mX <= comp.x + comp.w && mY >= comp.y && mY <= comp.y + comp.h) {
+                    hoveredComp = comp;
+                    break;
+                }
+            }
+
+            if (hoveredComp) {
+                selectedBenchComponent = hoveredComp.id;
+                bTooltip.style.left = `${e.clientX + 15}px`;
+                bTooltip.style.top = `${e.clientY + 15}px`;
+                bTooltip.style.display = 'block';
+                bTooltip.innerHTML = `
+                    <strong class="text-indigo-600 block">${hoveredComp.name}</strong>
+                    <p class="text-slate-500 text-[10px] mt-1 leading-relaxed">${hoveredComp.desc}</p>
+                `;
+            } else {
+                selectedBenchComponent = null;
+                bTooltip.style.display = 'none';
+            }
+        });
+
+        // Toggle state triggers on bench interaction clicks
+        bCanvas.addEventListener('mousedown', function() {
+            if (selectedBenchComponent === 'guide') {
+                couplingProgress = couplingProgress < 0.9 ? 0.95 : 0.4;
+                const badge = document.getElementById('badge-task-waveguide');
+                if (couplingProgress > 0.8) {
+                    badge.textContent = "Coupled";
+                    badge.className = "text-[9px] bg-emerald-50 text-emerald-700 border border-emerald-100 font-mono px-2 py-0.5 rounded font-bold uppercase";
+                    document.getElementById('badge-task-filter').textContent = "Calibrated";
+                    document.getElementById('badge-task-filter').className = "text-[9px] bg-indigo-50 text-indigo-700 border border-indigo-100 font-mono px-2 py-0.5 rounded font-bold uppercase";
+                    indicator.textContent = "Coupled Success";
+                    indicator.className = "text-[9px] font-mono px-2 py-0.5 rounded font-bold bg-emerald-50 text-emerald-700 border border-emerald-100 uppercase animate-pulse";
+                } else {
+                    badge.textContent = "Incomplete";
+                    badge.className = "text-[9px] bg-stone-100 text-slate-400 font-mono px-2 py-0.5 rounded font-bold uppercase";
+                    indicator.textContent = "Detached Alert";
+                    indicator.className = "text-[9px] font-mono px-2 py-0.5 rounded font-bold bg-amber-50 text-amber-700 border border-amber-100 uppercase animate-pulse";
+                }
+            }
+        });
+
+        // --- STREAMING_CHUNK:Tuning live frequency dials... ---
+        // Range Slider events for live RF tuning
+        freqSlider.addEventListener('input', function(e) {
+            sweepFrequency = Number(e.target.value);
+            freqLabel.textContent = `${sweepFrequency.toFixed(1)} GHz Sweep`;
+            const calculatedPhase = (100 - Math.abs(60.2 - sweepFrequency) * 1.8).toFixed(1);
+            phaseValLabel.textContent = `${calculatedPhase}%`;
+            
+            // Adjust phase indicator alert status
+            if (calculatedPhase > 97) {
+                phaseValLabel.className = "text-xs font-bold text-emerald-600 font-mono";
+                document.getElementById('scope-status').textContent = "Phase Locked";
+                document.getElementById('scope-status').className = "text-emerald-400 font-bold";
+            } else {
+                phaseValLabel.className = "text-xs font-bold text-amber-500 font-mono";
+                document.getElementById('scope-status').textContent = "Offset Drift";
+                document.getElementById('scope-status').className = "text-amber-500 font-bold";
+            }
+        });
+
+
+        // --- 2. THE OSCILLOSCOPE MICRO WAVEFORM COMPONENT ---
+        const waveCanvas = document.getElementById('scopeWave');
+        const wCtx = waveCanvas.getContext('2d');
+        let waveFrame = 0;
+
+        function drawOscilloscopeTrace() {
+            wCtx.fillStyle = '#020617';
+            wCtx.fillRect(0, 0, waveCanvas.width, waveCanvas.height);
+
+            // Grid lines overlay
+            wCtx.strokeStyle = 'rgba(79, 70, 229, 0.15)';
+            wCtx.lineWidth = 0.5;
+            for (let i = 0; i < waveCanvas.width; i += 15) {
+                wCtx.beginPath(); wCtx.moveTo(i, 0); wCtx.lineTo(i, waveCanvas.height); wCtx.stroke();
+            }
+
+            // Draw primary sinewave reflecting tuned frequency
+            wCtx.strokeStyle = '#6366f1';
+            wCtx.lineWidth = 1.5;
+            wCtx.beginPath();
+            waveFrame++;
+
+            for (let x = 0; x < waveCanvas.width; x++) {
+                const freqFactor = (sweepFrequency / 60) * 0.15;
+                const amplitude = 12 * Math.sin(waveFrame * 0.04);
+                const y = waveCanvas.height / 2 + Math.sin(x * freqFactor + waveFrame * 0.1) * amplitude;
+                if (x === 0) wCtx.moveTo(x, y);
+                else wCtx.lineTo(x, y);
+            }
+            wCtx.stroke();
+            requestAnimationFrame(drawOscilloscopeTrace);
+        }
+
+
+        // --- 3. THE WARD SENSORS COORDINATE SIMULATOR ---
+        const canvas = document.getElementById('radarCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Dynamic State configurations
+        let simMode = 'gait'; // 'gait' | 'vitals' | 'fall'
+        let frameCount = 0;
+        let heartRate = 72;
+        let scaleRatio = window.devicePixelRatio || 1;
+
+        // Positions of physical sensors
+        const sensors = {
+            anchor: { x: 100, y: 25, r: 8, name: "Master Anchor", type: "Anchor", status: "Active" },
+            beacon1: { x: 25, y: 220, r: 6, name: "Beacon 1", type: "Satellite", status: "Linked" },
+            beacon2: { x: 295, y: 220, r: 6, name: "Beacon 2", type: "Satellite", status: "Linked" }
+        };
+
+        // Coordinates arrays for simulated coordinate mapping points
+        let skeletonPoints = [
+            { x: 100, y: 110, size: 4, name: 'head' },
+            { x: 100, y: 130, size: 5, name: 'spine' },
+            { x: 85, y: 125, size: 3, name: 'shoulder_l' },
+            { x: 115, y: 125, size: 3, name: 'shoulder_r' },
+            { x: 80, y: 145, size: 2.5, name: 'hand_l' },
+            { x: 120, y: 145, size: 2.5, name: 'hand_r' },
+            { x: 90, y: 170, size: 3.5, name: 'knee_l' },
+            { x: 110, y: 170, size: 3.5, name: 'knee_r' },
+            { x: 88, y: 200, size: 3, name: 'foot_l' },
+            { x: 112, y: 200, size: 3, name: 'foot_r' }
+        ];
+
+        // Base Target coordinates for simulated patient
+        let targetX = 0;
+        let targetY = 0;
+        let walkPhase = 0;
+
+        function initRadarCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * scaleRatio;
+            canvas.height = rect.height * scaleRatio;
+            ctx.scale(scaleRatio, scaleRatio);
+        }
+
+        // --- STREAMING_CHUNK:Drawing patient motion coordinate paths... ---
+        function drawRadarSimulation() {
+            const width = canvas.width / scaleRatio;
+            const height = canvas.height / scaleRatio;
+
+            // Clear frame with soft gray background color
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, width, height);
+
+            // Draw clean background grid lines
+            ctx.strokeStyle = 'rgba(79, 70, 229, 0.03)';
+            ctx.lineWidth = 1;
+            const gridSize = 20;
+            for (let x = 0; x < width; x += gridSize) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+            }
+            for (let y = 0; y < height; y += gridSize) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+            }
+
+            // Draw Bed footprint
+            ctx.fillStyle = 'rgba(241, 245, 249, 0.8)';
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(50, 155, 100, 55, 6);
+            ctx.fill(); ctx.stroke();
+
+            // Draw bed pillow
+            ctx.fillStyle = 'rgba(226, 232, 240, 0.9)';
+            ctx.beginPath();
+            ctx.roundRect(58, 165, 22, 35, 4);
+            ctx.fill();
+
+            // Render Patient State inside ward
+            frameCount++;
+            if (simMode === 'gait') {
+                document.getElementById('telemetryState').textContent = 'Steady Gait';
+                document.getElementById('telemetryState').className = 'text-emerald-600 font-bold uppercase';
+                document.getElementById('fallAlert').classList.add('hidden');
+
+                walkPhase += 0.015;
+                targetX = (width / 2) + Math.sin(walkPhase) * 110;
+                targetY = height - 70 + Math.sin(frameCount * 0.04) * 2;
+
+                skeletonPoints.forEach((point) => {
+                    let ox = 0, oy = 0;
+                    if (point.name === 'head') { ox = 0; oy = -36; }
+                    else if (point.name === 'spine') { ox = 0; oy = -16; }
+                    else if (point.name === 'shoulder_l') { ox = -11; oy = -22 + Math.sin(frameCount * 0.06) * 1; }
+                    else if (point.name === 'shoulder_r') { ox = 11; oy = -22 - Math.sin(frameCount * 0.06) * 1; }
+                    else if (point.name === 'hand_l') { ox = -16 + Math.sin(walkPhase * 2.5) * 4; oy = -3; }
+                    else if (point.name === 'hand_r') { ox = 16 - Math.sin(walkPhase * 2.5) * 4; oy = -3; }
+                    else if (point.name === 'knee_l') { ox = -8 + Math.sin(walkPhase) * 3; oy = 10; }
+                    else if (point.name === 'knee_r') { ox = 8 - Math.sin(walkPhase) * 3; oy = 10; }
+                    else if (point.name === 'foot_l') { ox = -10 + Math.sin(walkPhase) * 5; oy = 25; }
+                    else if (point.name === 'foot_r') { ox = 10 - Math.sin(walkPhase) * 5; oy = 25; }
+
+                    point.computedX = targetX + ox;
+                    point.computedY = targetY + oy;
+                });
+
+                drawSkeletalConnections();
+
+            } else if (simMode === 'vitals') {
+                document.getElementById('telemetryState').textContent = 'Sleep Bio-Feed';
+                document.getElementById('telemetryState').className = 'text-indigo-600 font-bold uppercase';
+                document.getElementById('fallAlert').classList.add('hidden');
+
+                targetX = 100 + 10;
+                targetY = 155 + 27;
+
+                let respirationFactor = Math.sin(frameCount * 0.04) * 2;
+
+                skeletonPoints.forEach(point => {
+                    let ox = 0, oy = 0;
+                    if (point.name === 'head') { ox = -35; oy = 0; }
+                    else if (point.name === 'spine') { ox = -10; oy = 0; }
+                    else if (point.name === 'shoulder_l') { ox = -20; oy = -10 - respirationFactor; }
+                    else if (point.name === 'shoulder_r') { ox = -20; oy = 10 + respirationFactor; }
+                    else if (point.name === 'hand_l') { ox = -5; oy = -14; }
+                    else if (point.name === 'hand_r') { ox = -5; oy = 14; }
+                    else if (point.name === 'knee_l') { ox = 15; oy = -6; }
+                    else if (point.name === 'knee_r') { ox = 15; oy = 6; }
+                    else if (point.name === 'foot_l') { ox = 35; oy = -8; }
+                    else if (point.name === 'foot_r') { ox = 35; oy = 8; }
+
+                    point.computedX = targetX + ox;
+                    point.computedY = targetY + oy;
+                });
+
+                drawSkeletalConnections();
+
+            } else if (simMode === 'fall') {
+                document.getElementById('telemetryState').textContent = 'FALL EVENT';
+                document.getElementById('telemetryState').className = 'text-rose-600 font-bold uppercase animate-pulse';
+
+                targetX = width / 2 + 15;
+                targetY = height - 25;
+
+                skeletonPoints.forEach(point => {
+                    let ox = 0, oy = 0;
+                    if (point.name === 'head') { ox = -35; oy = 5; }
+                    else if (point.name === 'spine') { ox = -10; oy = 5; }
+                    else if (point.name === 'shoulder_l') { ox = -22; oy = -2; }
+                    else if (point.name === 'shoulder_r') { ox = -22; oy = 10; }
+                    else if (point.name === 'hand_l') { ox = -5; oy = -5; }
+                    else if (point.name === 'hand_r') { ox = 0; oy = 12; }
+                    else if (point.name === 'knee_l') { ox = 15; oy = 4; }
+                    else if (point.name === 'knee_r') { ox = 18; oy = 8; }
+                    else if (point.name === 'foot_l') { ox = 32; oy = 5; }
+                    else if (point.name === 'foot_r') { ox = 35; oy = 9; }
+
+                    point.computedX = targetX + ox;
+                    point.computedY = targetY + oy;
+                });
+
+                drawSkeletalConnections('rgba(239, 68, 68, 0.25)');
+            }
+
+            // Draw skeleton points
+            skeletonPoints.forEach(point => {
+                let col = 'rgba(16, 185, 129, 0.85)';
+                if (simMode === 'vitals') col = 'rgba(99, 102, 241, 0.85)';
+                if (simMode === 'fall') col = 'rgba(239, 68, 68, 0.85)';
+
+                ctx.fillStyle = col;
+                ctx.beginPath();
+                ctx.arc(point.computedX, point.computedY, point.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Draw physical sensor anchors in room
+            for (const key in sensors) {
+                const s = sensors[key];
+                ctx.fillStyle = '#6366f1';
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            requestAnimationFrame(drawRadarSimulation);
+        }
+
+        function drawSkeletalConnections(lineColor) {
+            ctx.strokeStyle = lineColor || 'rgba(16, 185, 129, 0.2)';
+            ctx.lineWidth = 1.5;
+
+            const connections = [
+                ['head', 'spine'],
+                ['spine', 'shoulder_l'],
+                ['spine', 'shoulder_r'],
+                ['shoulder_l', 'hand_l'],
+                ['shoulder_r', 'hand_r'],
+                ['spine', 'knee_l'],
+                ['spine', 'knee_r'],
+                ['knee_l', 'foot_l'],
+                ['knee_r', 'foot_r']
+            ];
+
+            connections.forEach(([fromName, toName]) => {
+                const fromPt = skeletonPoints.find(p => p.name === fromName);
+                const toPt = skeletonPoints.find(p => p.name === toName);
+
+                if (fromPt && toPt) {
+                    ctx.beginPath();
+                    ctx.moveTo(fromPt.computedX, fromPt.computedY);
+                    ctx.lineTo(toPt.computedX, toPt.computedY);
+                    ctx.stroke();
+                }
+            });
+        }
+
+
+        // --- STREAMING_CHUNK:Configuring layout switches and dynamic actions... ---
+        // Setup interaction control buttons for the simulator panel
+        const btnGait = document.getElementById('btn-mode-gait');
+        const btnVitals = document.getElementById('btn-mode-vitals');
+        const btnFall = document.getElementById('btn-mode-fall');
+        const fallAlert = document.getElementById('fallAlert');
+
+        function setSimMode(targetMode) {
+            simMode = targetMode;
+            
+            [btnGait, btnVitals, btnFall].forEach(btn => {
+                btn.className = "text-[9px] font-bold py-2 bg-white hover:bg-stone-100 text-slate-500 rounded border border-stone-200 transition";
+            });
+
+            if (targetMode === 'gait') {
+                btnGait.className = "text-[9px] font-bold py-2 bg-indigo-600 text-white rounded border border-indigo-500/20 transition";
+                fallAlert.classList.add('hidden');
+            } else if (targetMode === 'vitals') {
+                btnVitals.className = "text-[9px] font-bold py-2 bg-indigo-600 text-white rounded border border-indigo-500/20 transition";
+                fallAlert.classList.add('hidden');
+            } else if (targetMode === 'fall') {
+                btnFall.className = "text-[9px] font-bold py-2 bg-rose-600 text-white rounded border border-rose-500/20 transition";
+                fallAlert.classList.remove('hidden');
+            }
+        }
+
+        btnGait.addEventListener('click', () => setSimMode('gait'));
+        btnVitals.addEventListener('click', () => setSimMode('vitals'));
+        btnFall.addEventListener('click', () => setSimMode('fall'));
+
+
+        // --- 4. DYNAMIC INTAKE FORM CONTROLLER ---
+        function selectFormProfile(profile) {
+            document.getElementById('selectedProfile').value = profile;
+
+            // Reset selection style parameters across all profile options
+            ['partner', 'investor', 'candidate', 'grant'].forEach(p => {
+                const btn = document.getElementById(`profile-${p}`);
+                btn.className = "p-4 rounded-xl border text-left transition bg-stone-50/50 border-stone-200/80 text-slate-500";
+            });
+
+            // Set chosen selection target highlighted
+            const selectedBtn = document.getElementById(`profile-${profile}`);
+            selectedBtn.className = "p-4 rounded-xl border text-left transition bg-indigo-50/40 border-indigo-300 text-indigo-700 font-medium";
+
+            // Dynamically alter labels and placeholder parameters depending on user target choice
+            const dynamicLabel = document.getElementById('dynamic-field-label');
+            const dynamicInput = document.getElementById('form-dynamic');
+
+            if (profile === 'partner') {
+                dynamicLabel.textContent = "Target Ward Capacity / Pilot Beds";
+                dynamicInput.placeholder = "e.g. 50 beds";
+                dynamicInput.required = true;
+            } else if (profile === 'investor') {
+                dynamicLabel.textContent = "Investment Target or Range";
+                dynamicInput.placeholder = "e.g. £250k - £1M";
+                dynamicInput.required = true;
+            } else if (profile === 'candidate') {
+                dynamicLabel.textContent = "Engineering Focus / DSP Specialty";
+                dynamicInput.placeholder = "e.g. mmWave array design";
+                dynamicInput.required = true;
+            } else if (profile === 'grant') {
+                dynamicLabel.textContent = "Grant Funding Call Capability";
+                dynamicInput.placeholder = "e.g. Innovate UK Smart Grant";
+                dynamicInput.required = true;
+            }
+        }
+
+        function handleFormSubmission(event) {
+            event.preventDefault();
+
+            const profile = document.getElementById('selectedProfile').value;
+            const name = document.getElementById('form-name').value;
+            const textEl = document.getElementById('success-text');
+
+            if (profile === 'partner') {
+                textEl.textContent = `Thank you, ${name}. Sanya Olu's wave physics team will contact you to schedule a ward deployment suitability review.`;
+            } else if (profile === 'investor') {
+                textEl.textContent = `Thank you, ${name}. Sanya Olu will coordinate directly to share the Aethera Labs seed deck and regulatory roadmap.`;
+            } else if (profile === 'candidate') {
+                textEl.textContent = `Thank you, ${name}. Our technical recruitment panel will review your DSP experience and set up a lab discovery session.`;
+            } else if (profile === 'grant') {
+                textEl.textContent = `Thank you, ${name}. Sanya Olu will share Aethera's technical feasibility results and clinical trial publications.`;
+            }
+
+            document.getElementById('formSuccessMessage').classList.remove('hidden');
+            document.getElementById('intakeForm').reset();
+        }
+
+        // --- STREAMING_CHUNK:Running page setup on load... ---
+        // Initialize everything on viewport mount
+        window.onload = function() {
+            initBenchCanvas();
+            initRadarCanvas();
+            
+            drawBenchSimulation();
+            setInterval(drawBenchSimulation, 30); // High-frequency workbench animation loop
+            
+            drawOscilloscopeTrace();
+            drawRadarSimulation();
+
+            // Set initial state defaults
+            setSimMode('gait');
+            selectFormProfile('partner');
+        };
+
+        window.addEventListener('resize', function() {
+            initBenchCanvas();
+            initRadarCanvas();
+        });
+    </script>
+</body>
 </html>
