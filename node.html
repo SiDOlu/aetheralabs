@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeMetric Strategic Projections</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#1e293b',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 14px; height: 14px;
+            border-radius: 50%; background: #6366f1;
+            cursor: pointer; transition: transform 0.1s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+    </style>
+</head>
+<body class="min-h-full text-slate-100 flex flex-col font-sans">
+
+    <!-- HEADER BLOCK -->
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur-md sticky top-0 z-50 px-4 py-4 md:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+            <div class="flex items-center gap-3">
+                <span class="p-2 bg-indigo-500/10 text-indigo-400 rounded-lg border border-indigo-500/20">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v5m-3-3h6m-3-10a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </span>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                        LifeMetric <span class="text-xs bg-indigo-500/20 text-indigo-400 px-2.5 py-0.5 rounded-full font-semibold border border-indigo-500/30">Strategic Model</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Institutional Simulation — Mesh Networks, Gait Analytics, & Churn Realities</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3 w-full md:w-auto">
+            <button
+                id="btn-reset"
+                class="flex-1 md:flex-initial text-xs font-semibold px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition border border-slate-700 flex items-center justify-center gap-2"
+            >
+                Reset Base Case
+            </button>
+            <button
+                id="btn-export"
+                class="flex-1 md:flex-initial text-xs font-semibold px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition shadow-lg flex items-center justify-center gap-2"
+            >
+                Export Audited Spreadsheet
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN BODY GRID CONTAINER -->
+    <div class="flex-1 p-4 md:p-8 grid grid-cols-1 lg:grid-cols-4 gap-6">
+        
+        <!-- SIDEBAR: STRATEGIC CONTROLS -->
+        <section class="lg:col-span-1 bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-xl flex flex-col gap-6">
+            <div>
+                <h2 class="text-sm font-semibold text-white tracking-wider uppercase mb-1">Strategic Vectors</h2>
+                <p class="text-xs text-slate-400">Validate real-world stressors on cash flows and margins.</p>
+            </div>
+
+            <hr class="border-slate-800" />
+
+            <!-- Toggle: Mesh Kit -->
+            <div class="space-y-3">
+                <label class="text-xs text-slate-300 font-medium block">Spatial Layout Architecture</label>
+                <button
+                    id="toggle-mesh"
+                    class="w-full p-3 rounded-lg border text-left transition flex items-center justify-between bg-emerald-950/20 border-emerald-500/30 text-emerald-300"
+                >
+                    <div>
+                        <span id="mesh-title" class="text-xs font-bold block">Mesh Node Kit Active</span>
+                        <span id="mesh-desc" class="text-[10px] opacity-80 block">1 Master Anchor + 2 Satellite Beacons</span>
+                    </div>
+                    <span id="mesh-circle" class="w-3.5 h-3.5 rounded-full flex items-center justify-center border border-emerald-400 bg-emerald-500">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-950"></span>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Slider: Churn -->
+            <div class="space-y-2">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="text-slate-300 font-medium">Annual Attrition (Churn)</span>
+                    <span id="label-churn" class="text-indigo-400 font-bold">20%/yr</span>
+                </div>
+                <input
+                    id="slider-churn"
+                    type="range"
+                    min="0"
+                    max="40"
+                    value="20"
+                    class="w-full accent-indigo-500 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer"
+                />
+                <div class="flex justify-between text-[10px] text-slate-500">
+                    <span>0% (Ideal)</span>
+                    <span>20% (Typical)</span>
+                    <span>40% (High Risk)</span>
+                </div>
+            </div>
+
+            <!-- Slider: SaaS ARPU -->
+            <div class="space-y-2">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="text-slate-300 font-medium">SaaS Monthly ARPU Tier</span>
+                    <span id="label-saas" class="text-emerald-400 font-bold">£25/mo</span>
+                </div>
+                <input
+                    id="slider-saas"
+                    type="range"
+                    min="10"
+                    max="75"
+                    value="25"
+                    class="w-full accent-emerald-500 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer"
+                />
+                <div class="flex justify-between text-[10px] text-slate-500">
+                    <span>£10 (Basic)</span>
+                    <span>£25 (Predictive)</span>
+                    <span>£75 (Vitals)</span>
+                </div>
+            </div>
+
+            <!-- Slider: Scale -->
+            <div class="space-y-2">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="text-slate-300 font-medium">Global Scale Multiplier</span>
+                    <span id="label-scale" class="text-indigo-400 font-semibold">100%</span>
+                </div>
+                <input
+                    id="slider-scale"
+                    type="range"
+                    min="50"
+                    max="200"
+                    value="100"
+                    class="w-full accent-indigo-500 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer"
+                />
+                <div class="flex justify-between text-[10px] text-slate-500">
+                    <span>50% (Bear)</span>
+                    <span>100% (Base Plan)</span>
+                    <span>200% (Aggressive)</span>
+                </div>
+            </div>
+
+            <!-- SUMMARY DETAILS -->
+            <div class="mt-auto bg-slate-950 p-4 rounded-lg border border-slate-800 space-y-3">
+                <div class="text-xs font-semibold text-indigo-400 tracking-wider uppercase">Active Setup Summary</div>
+                <div class="flex justify-between text-xs border-b border-slate-900 pb-2">
+                    <span class="text-slate-400">Y5 Kit Retail Price</span>
+                    <span id="summary-retail" class="text-white font-semibold">£410</span>
+                </div>
+                <div class="flex justify-between text-xs border-b border-slate-900 pb-2">
+                    <span class="text-slate-400">Y5 Kit Cost (BOM)</span>
+                    <span id="summary-bom" class="text-white font-semibold">£118.86</span>
+                </div>
+                <div class="flex justify-between text-xs">
+                    <span class="text-slate-400">Y5 Active Base</span>
+                    <span id="summary-base" class="text-emerald-400 font-bold">59,321 users</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN BODY -->
+        <main class="lg:col-span-3 flex flex-col gap-6">
+            
+            <!-- KPI METRIC ROW -->
+            <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col justify-between hover:border-slate-700 transition">
+                    <span class="text-xs font-semibold text-slate-400">Y5 Revenue</span>
+                    <span id="kpi-revenue" class="text-lg md:text-2xl font-bold text-white mt-1">£0.00M</span>
+                    <span class="text-[10px] text-indigo-400 flex items-center gap-1 mt-2">
+                        Compound Churn Applied
+                    </span>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col justify-between hover:border-slate-700 transition">
+                    <span class="text-xs font-semibold text-slate-400">Y5 SaaS ARR</span>
+                    <span id="kpi-saas" class="text-lg md:text-2xl font-bold text-emerald-400 mt-1">£0.00M</span>
+                    <span id="kpi-saas-pct" class="text-[10px] text-slate-400">0% overall revenue share</span>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col justify-between hover:border-slate-700 transition">
+                    <span class="text-xs font-semibold text-slate-400">Y5 Gross Margin</span>
+                    <span id="kpi-margin" class="text-lg md:text-2xl font-bold text-white mt-1">0.0%</span>
+                    <span id="kpi-margin-y1" class="text-[10px] text-indigo-400">Y1 Initial: 0.0%</span>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col justify-between hover:border-slate-700 transition">
+                    <span class="text-xs font-semibold text-slate-400">Y5 EBITDA Profit</span>
+                    <span id="kpi-ebitda" class="text-lg md:text-2xl font-bold text-white mt-1">£0.00M</span>
+                    <span id="kpi-ebitda-margin" class="text-[10px] text-emerald-400">Margin: 0.0%</span>
+                </div>
+            </section>
+
+            <!-- TABS -->
+            <div class="border-b border-slate-800 flex gap-2">
+                <button id="tab-charts" class="pb-3 px-4 text-sm font-semibold transition flex items-center gap-2 border-b-2 text-indigo-400 border-indigo-500">Strategic Scale Curves</button>
+                <button id="tab-table" class="pb-3 px-4 text-sm font-semibold transition flex items-center gap-2 border-b-2 text-slate-400 border-transparent hover:text-slate-200">Audited P&L Table</button>
+                <button id="tab-sens" class="pb-3 px-4 text-sm font-semibold transition flex items-center gap-2 border-b-2 text-slate-400 border-transparent hover:text-slate-200">Churn & EBITDA Matrix</button>
+            </div>
+
+            <!-- VIEW 1: GRAPHICS -->
+            <div id="view-charts" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                    <div class="mb-4">
+                        <h3 class="text-sm font-semibold text-white font-mono">REVENUE SPLIT & SCALE</h3>
+                        <p class="text-xs text-slate-400">Shows subscription consolidation as hardware scales</p>
+                    </div>
+                    <div class="relative h-64 w-full flex items-end justify-between bg-slate-950/40 p-4 rounded-lg border border-slate-850">
+                        <div id="chart-rev-container" class="absolute inset-0 flex justify-between items-end p-4 py-8 z-10"></div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                    <div class="mb-4">
+                        <h3 class="text-sm font-semibold text-white font-mono">EBITDA & NET YIELD FLOWS</h3>
+                        <p class="text-xs text-slate-400">Compound operational leverage post-tax and churn</p>
+                    </div>
+                    <div class="relative h-64 w-full flex items-end justify-between bg-slate-950/40 p-4 rounded-lg border border-slate-850">
+                        <div id="chart-prof-container" class="absolute inset-0 flex justify-between items-end p-4 py-8 z-10"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 2: DETAILED DATA SHEET -->
+            <div id="view-table" class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-950 border-b border-slate-800 text-slate-400 font-semibold">
+                                <th class="p-3">Financial Line Item</th>
+                                <th class="p-3 text-right">Year 1</th>
+                                <th class="p-3 text-right">Year 2</th>
+                                <th class="p-3 text-right">Year 3</th>
+                                <th class="p-3 text-right">Year 4</th>
+                                <th class="p-3 text-right text-emerald-400">Year 5</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body" class="divide-y divide-slate-850"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VIEW 3: SENSITIVITY MATRIX -->
+            <div id="view-sens" class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-xl space-y-4 hidden">
+                <div>
+                    <h3 class="text-sm font-semibold text-white font-mono">CHURN COMPACTION SENSITIVITY MATRIX</h3>
+                    <p class="text-xs text-slate-400">Evaluates Year 5 EBITDA Margins based on varied customer retention levels</p>
+                </div>
+                <div id="sens-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4"></div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- CORE SCRIPT ENGINE -->
+    <script>
+        // Scenario Parameters
+        let hardwarePrice = 320;
+        let saasPrice = 25;
+        let initialBOM = 100;
+        let growthMultiplier = 100;
+        let meshKitEnabled = true;
+        let annualChurn = 20;
+
+        const BASE_UNITS = [500, 2500, 15000, 30000, 50000];
+        const BOM_CURVE = [1.0, 0.97, 0.93, 0.90, 0.874]; 
+        const BASE_PRO_SERVICES = [0, 160000, 5880000, 880000, 5480000];
+        const GRANTS = [720000, 560000, 0, 0, 0];
+        
+        const BASE_RD = [450000, 600000, 2500000, 3000000, 4500000];
+        const BASE_SM = [150000, 350000, 2200000, 3500000, 6500000];
+        const BASE_GA = [250000, 450000, 1800000, 2500000, 4000000];
+        const BASE_CAPEX = [40000, 80000, 250000, 400000, 1200000];
+
+        const nodeBOM = 18;
+        const nodeRetailMarkup = 45;
+
+        // Visual formatters
+        const formatGBP = (num) => {
+            if (Math.abs(num) >= 1000000) return `£${(num / 1000000).toFixed(2)}M`;
+            if (Math.abs(num) >= 1000) return `£${Math.round(num / 1000).toLocaleString()}k`;
+            return `£${Math.round(num).toLocaleString()}`;
+        };
+        const formatPct = (num) => `${num.toFixed(1)}%`;
+
+        function calculate() {
+            const scale = growthMultiplier / 100;
+            const years = [1, 2, 3, 4, 5];
+
+            const unitsShipped = BASE_UNITS.map(v => Math.round(v * scale));
+            const activeSubs = [];
+            let rollingSubs = 0;
+            for (let i = 0; i < unitsShipped.length; i++) {
+                rollingSubs = (rollingSubs + unitsShipped[i]) * (1 - (annualChurn / 100));
+                activeSubs.push(Math.round(rollingSubs));
+            }
+
+            const unitBOM = BOM_CURVE.map(mult => {
+                const anchorBOM = initialBOM * mult;
+                return meshKitEnabled ? anchorBOM + (nodeBOM * 2 * mult) : anchorBOM;
+            });
+
+            const activeASP = meshKitEnabled ? hardwarePrice + (nodeRetailMarkup * 2) : hardwarePrice;
+            const hardwareRevenue = unitsShipped.map(qty => qty * activeASP);
+            const saasRevenue = activeSubs.map(subs => subs * saasPrice * 12);
+            const proServicesRevenue = BASE_PRO_SERVICES.map(val => val * scale);
+            const totalRevenue = years.map((_, i) => hardwareRevenue[i] + saasRevenue[i] + proServicesRevenue[i] + GRANTS[i]);
+
+            const hardwareCOGS = unitsShipped.map((qty, i) => qty * unitBOM[i]);
+            const saasCOGS = saasRevenue.map(rev => rev * 0.10);
+            const proServicesCOGS = proServicesRevenue.map(rev => rev * 0.20);
+            const totalCOGS = years.map((_, i) => hardwareCOGS[i] + saasCOGS[i] + proServicesCOGS[i]);
+
+            const grossProfit = totalRevenue.map((rev, i) => rev - totalCOGS[i]);
+            const grossMarginPercent = totalRevenue.map((rev, i) => rev > 0 ? (grossProfit[i] / rev) * 100 : 0);
+
+            const opexMultiplier = 1 + (scale - 1) * 0.55;
+            const rd = BASE_RD.map(val => val * opexMultiplier);
+            const sm = BASE_SM.map(val => val * opexMultiplier);
+            const ga = BASE_GA.map(val => val * opexMultiplier);
+            const capex = BASE_CAPEX.map(val => val * opexMultiplier);
+            const totalOpex = years.map((_, i) => rd[i] + sm[i] + ga[i] + capex[i]);
+
+            const ebitda = grossProfit.map((gp, i) => gp - totalOpex[i]);
+            const ebitdaMarginPercent = totalRevenue.map((rev, i) => rev > 0 ? (ebitda[i] / rev) * 100 : 0);
+
+            const netProfitAdjustments = ebitda.map(val => val * 0.21);
+            const netIncome = ebitda.map((eb, i) => eb - netProfitAdjustments[i]);
+            const netMarginPercent = totalRevenue.map((rev, i) => rev > 0 ? (netIncome[i] / rev) * 100 : 0);
+
+            return {
+                years, unitsShipped, activeSubs, unitBOM, activeASP,
+                hardwareRevenue, saasRevenue, proServicesRevenue, totalRevenue,
+                hardwareCOGS, saasCOGS, proServicesCOGS, totalCOGS,
+                grossProfit, grossMarginPercent, rd, sm, ga, capex, totalOpex,
+                ebitda, ebitdaMarginPercent, netIncome, netMarginPercent
+            };
+        }
+
+        function render() {
+            const data = calculate();
+
+            // Labels
+            document.getElementById('label-churn').textContent = `${annualChurn}%/yr`;
+            document.getElementById('label-saas').textContent = `£${saasPrice}/mo`;
+            document.getElementById('label-scale').textContent = `${growthMultiplier}%`;
+
+            // Active Config Cards
+            document.getElementById('summary-retail').textContent = `£${data.activeASP}`;
+            document.getElementById('summary-bom').textContent = `£${data.unitBOM[4].toFixed(2)}`;
+            document.getElementById('summary-base').textContent = `${data.activeSubs[4].toLocaleString()} users`;
+
+            // KPIs
+            document.getElementById('kpi-revenue').textContent = formatGBP(data.totalRevenue[4]);
+            document.getElementById('kpi-saas').textContent = formatGBP(data.saasRevenue[4]);
+            document.getElementById('kpi-saas-pct').textContent = `${((data.saasRevenue[4] / data.totalRevenue[4]) * 100).toFixed(0)}% overall revenue share`;
+            document.getElementById('kpi-margin').textContent = formatPct(data.grossMarginPercent[4]);
+            document.getElementById('kpi-margin-y1').textContent = `Y1 Initial: ${formatPct(data.grossMarginPercent[0])}`;
+            document.getElementById('kpi-ebitda').textContent = formatGBP(data.ebitda[4]);
+            document.getElementById('kpi-ebitda-margin').textContent = `Margin: ${formatPct(data.ebitdaMarginPercent[4])}`;
+
+            // Charts
+            const chartRev = document.getElementById('chart-rev-container');
+            const chartProf = document.getElementById('chart-prof-container');
+            chartRev.innerHTML = '';
+            chartProf.innerHTML = '';
+
+            const maxRev = Math.max(...data.totalRevenue);
+            const maxProfit = Math.max(...data.ebitda, 1000000);
+
+            data.years.forEach((year, i) => {
+                // Revenue Chart Bar build
+                const hRev = data.hardwareRevenue[i];
+                const sRev = data.saasRevenue[i];
+                const pRev = data.proServicesRevenue[i];
+                const gRev = GRANTS[i];
+
+                const scaleHeight = maxRev > 0 ? 100 / maxRev : 0;
+                const hHeight = hRev * scaleHeight;
+                const sHeight = sRev * scaleHeight;
+                const pHeight = pRev * scaleHeight;
+                const gHeight = gRev * scaleHeight;
+
+                const rCol = document.createElement('div');
+                rCol.className = "flex-1 flex flex-col items-center justify-end h-full";
+                rCol.innerHTML = `
+                    <div class="w-8 md:w-12 flex flex-col justify-end h-44 rounded overflow-hidden bg-slate-950">
+                        <div style="height: ${sHeight}%" class="bg-emerald-500"></div>
+                        <div style="height: ${pHeight}%" class="bg-purple-600"></div>
+                        <div style="height: ${hHeight}%" class="bg-sky-500"></div>
+                        <div style="height: ${gHeight}%" class="bg-amber-500"></div>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-1">Yr ${year}</span>
+                `;
+                chartRev.appendChild(rCol);
+
+                // Profit Chart Bar build
+                const ebVal = data.ebitda[i];
+                const niVal = data.netIncome[i];
+
+                const profitScaleHeight = maxProfit > 0 ? 100 / maxProfit : 0;
+                const ebHeight = Math.max(ebVal * profitScaleHeight, 4);
+                const niHeight = Math.max(niVal * profitScaleHeight, 2);
+
+                const pCol = document.createElement('div');
+                pCol.className = "flex-1 flex flex-col items-center justify-end h-full";
+                pCol.innerHTML = `
+                    <div class="w-12 flex justify-center items-end gap-1 h-44 bg-slate-950/10">
+                        <div style="height: ${ebHeight}%" class="w-4 bg-teal-500 rounded-t"></div>
+                        <div style="height: ${niHeight}%" class="w-4 bg-slate-500 rounded-t"></div>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-1">Yr ${year}</span>
+                `;
+                chartProf.appendChild(pCol);
+            });
+
+            // Spreadsheet rows
+            const tableBody = document.getElementById('table-body');
+            tableBody.innerHTML = `
+                <tr class="bg-slate-900/30 text-[10px] font-bold text-slate-500 tracking-wider uppercase">
+                    <td colSpan="6" class="p-2 pl-3">OPERATIONAL DRIVERS</td>
+                </tr>
+                <tr>
+                    <td class="p-3 text-slate-300 pl-6">Mesh/Anchor Units Shipped</td>
+                    ${data.unitsShipped.map(v => `<td class="p-3 text-right text-white font-medium">${v.toLocaleString()}</td>`).join('')}
+                </tr>
+                <tr>
+                    <td class="p-3 text-slate-300 pl-6">Active Telemetry Subscribers (Less Churn)</td>
+                    ${data.activeSubs.map(v => `<td class="p-3 text-right text-white font-medium">${v.toLocaleString()}</td>`).join('')}
+                </tr>
+                <tr>
+                    <td class="p-3 text-slate-300 pl-6">Composite Kit BOM Cost</td>
+                    ${data.unitBOM.map(v => `<td class="p-3 text-right text-slate-400">£${v.toFixed(2)}</td>`).join('')}
+                </tr>
+                <tr class="bg-slate-900/30 text-[10px] font-bold text-slate-500 tracking-wider uppercase">
+                    <td colSpan="6" class="p-2 pl-3">REVENUE STREAMS</td>
+                </tr>
+                <tr>
+                    <td class="p-3 text-slate-300 pl-6">Hardware Device Turnover (Kit ASP)</td>
+                    ${data.hardwareRevenue.map(v => `<td class="p-3 text-right">${formatGBP(v)}</td>`).join('')}
+                </tr>
+                <tr>
+                    <td class="p-3 text-slate-300 pl-6">SaaS Recurring Licensing</td>
+                    ${data.saasRevenue.map(v => `<td class="p-3 text-right text-emerald-400 font-medium">${formatGBP(v)}</td>`).join('')}
+                </tr>
+                <tr>
+                    <td class="p-3 text-slate-300 pl-6">Professional Services (EHR/Calibrations)</td>
+                    ${data.proServicesRevenue.map(v => `<td class="p-3 text-right">${formatGBP(v)}</td>`).join('')}
+                </tr>
+                <tr>
+                    <td class="p-3 text-slate-300 pl-6">Grants & Subsidies</td>
+                    ${GRANTS.map(v => `<td class="p-3 text-right">${formatGBP(v)}</td>`).join('')}
+                </tr>
+                <tr class="bg-slate-900/50 font-bold border-y border-slate-800 text-white">
+                    <td class="p-3 pl-3">TOTAL REVENUE</td>
+                    ${data.totalRevenue.map(v => `<td class="p-3 text-right text-emerald-400">${formatGBP(v)}</td>`).join('')}
+                </tr>
+                <tr class="bg-slate-900/50 font-bold border-y border-slate-800 text-white">
+                    <td class="p-3 pl-3">EBITDA</td>
+                    ${data.ebitda.map(v => `<td class="p-3 text-right ${v >= 0 ? 'text-teal-400' : 'text-rose-400'}">${formatGBP(v)}</td>`).join('')}
+                </tr>
+            `;
+
+            // Sensitivity Grid
+            const sensGrid = document.getElementById('sens-grid');
+            sensGrid.innerHTML = '';
+            [0, 10, 20, 30, 40].forEach(testChurn => {
+                const scale = growthMultiplier / 100;
+                const units = BASE_UNITS.map(v => Math.round(v * scale));
+                
+                let testRolling = 0;
+                for (let x = 0; x < units.length; x++) {
+                    testRolling = (testRolling + units[x]) * (1 - (testChurn / 100));
+                }
+                const testSubsYr5 = Math.round(testRolling);
+
+                const testASP = meshKitEnabled ? hardwarePrice + (nodeRetailMarkup * 2) : hardwarePrice;
+                const testRevYr5 = (units[4] * testASP) + (testSubsYr5 * saasPrice * 12) + (5480000 * scale);
+                const activeBOM = initialBOM * 0.874 + (meshKitEnabled ? (nodeBOM * 2 * 0.874) : 0);
+                const testCOGSYr5 = (units[4] * activeBOM) + (testSubsYr5 * saasPrice * 12 * 0.10) + (5480000 * scale * 0.20);
+                const testGPYr5 = testRevYr5 - testCOGSYr5;
+                const testOpexYr5 = 16200000 * (1 + (scale - 1) * 0.55);
+                const testEbitdaYr5 = testGPYr5 - testOpexYr5;
+                const testMarginYr5 = testRevYr5 > 0 ? (testEbitdaYr5 / testRevYr5) * 100 : 0;
+
+                const isCurrent = testChurn === annualChurn;
+                const cell = document.createElement('div');
+                cell.className = `p-4 rounded-xl border ${isCurrent ? 'bg-indigo-950/20 border-indigo-500/40 text-indigo-400' : 'bg-slate-950/50 border-slate-850 text-slate-300'}`;
+                cell.innerHTML = `
+                    <div class="text-[10px] uppercase font-semibold opacity-75">Retention Model</div>
+                    <div class="text-xl font-black mt-1">${testChurn}% Churn</div>
+                    <div class="text-[10px] mt-2 text-slate-400">Y5 Sub Base:</div>
+                    <div class="text-xs font-semibold text-white">${testSubsYr5.toLocaleString()}</div>
+                    <div class="text-[10px] mt-2 text-slate-400">EBITDA Margin:</div>
+                    <div class="text-sm font-bold text-emerald-400">${testMarginYr5.toFixed(1)}%</div>
+                `;
+                sensGrid.appendChild(cell);
+            });
+        }
+
+        // Toggles & Sliders listeners
+        document.getElementById('toggle-mesh').addEventListener('click', () => {
+            meshKitEnabled = !meshKitEnabled;
+            const btn = document.getElementById('toggle-mesh');
+            const title = document.getElementById('mesh-title');
+            const desc = document.getElementById('mesh-desc');
+            const circle = document.getElementById('mesh-circle');
+
+            if (meshKitEnabled) {
+                btn.className = "w-full p-3 rounded-lg border text-left transition flex items-center justify-between bg-emerald-950/20 border-emerald-500/30 text-emerald-300";
+                title.textContent = "Mesh Node Kit Active";
+                desc.textContent = "1 Master Anchor + 2 Satellite Beacons";
+                circle.className = "w-3.5 h-3.5 rounded-full flex items-center justify-center border border-emerald-400 bg-emerald-500";
+                circle.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-950"></span>';
+            } else {
+                btn.className = "w-full p-3 rounded-lg border text-left transition flex items-center justify-between bg-slate-950 border-slate-800 text-slate-400";
+                title.textContent = "Single Device Setup";
+                desc.textContent = "Single Wall Mounted Sensor";
+                circle.className = "w-3.5 h-3.5 rounded-full flex items-center justify-center border border-slate-600";
+                circle.innerHTML = '';
+            }
+            render();
+        });
+
+        document.getElementById('slider-churn').addEventListener('input', (e) => { annualChurn = Number(e.target.value); render(); });
+        document.getElementById('slider-saas').addEventListener('input', (e) => { saasPrice = Number(e.target.value); render(); });
+        document.getElementById('slider-scale').addEventListener('input', (e) => { growthMultiplier = Number(e.target.value); render(); });
+
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            hardwarePrice = 320;
+            saasPrice = 25;
+            initialBOM = 100;
+            growthMultiplier = 100;
+            meshKitEnabled = true;
+            annualChurn = 20;
+
+            document.getElementById('slider-churn').value = 20;
+            document.getElementById('slider-saas').value = 25;
+            document.getElementById('slider-scale').value = 100;
+
+            // reset toggle visual
+            const btn = document.getElementById('toggle-mesh');
+            btn.className = "w-full p-3 rounded-lg border text-left transition flex items-center justify-between bg-emerald-950/20 border-emerald-500/30 text-emerald-300";
+            document.getElementById('mesh-title').textContent = "Mesh Node Kit Active";
+            document.getElementById('mesh-desc').textContent = "1 Master Anchor + 2 Satellite Beacons";
+            document.getElementById('mesh-circle').className = "w-3.5 h-3.5 rounded-full flex items-center justify-center border border-emerald-400 bg-emerald-500";
+            document.getElementById('mesh-circle').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-950"></span>';
+
+            render();
+        });
+
+        // Tab switches
+        const viewCharts = document.getElementById('view-charts');
+        const viewTable = document.getElementById('view-table');
+        const viewSens = document.getElementById('view-sens');
+
+        const tabCharts = document.getElementById('tab-charts');
+        const tabTable = document.getElementById('tab-table');
+        const tabSens = document.getElementById('tab-sens');
+
+        function showTab(target) {
+            [tabCharts, tabTable, tabSens].forEach(t => {
+                t.className = "pb-3 px-4 text-sm font-semibold transition flex items-center gap-2 border-b-2 text-slate-400 border-transparent hover:text-slate-200";
+            });
+            viewCharts.classList.add('hidden');
+            viewTable.classList.add('hidden');
+            viewSens.classList.add('hidden');
+
+            if (target === 'charts') {
+                tabCharts.className = "pb-3 px-4 text-sm font-semibold transition flex items-center gap-2 border-b-2 text-indigo-400 border-indigo-500";
+                viewCharts.classList.remove('hidden');
+            } else if (target === 'table') {
+                tabTable.className = "pb-3 px-4 text-sm font-semibold transition flex items-center gap-2 border-b-2 text-indigo-400 border-indigo-500";
+                viewTable.classList.remove('hidden');
+            } else if (target === 'sens') {
+                tabSens.className = "pb-3 px-4 text-sm font-semibold transition flex items-center gap-2 border-b-2 text-indigo-400 border-indigo-500";
+                viewSens.classList.remove('hidden');
+            }
+        }
+
+        tabCharts.addEventListener('click', () => showTab('charts'));
+        tabTable.addEventListener('click', () => showTab('table'));
+        tabSens.addEventListener('click', () => showTab('sens'));
+
+        // Export Excel Sheet function
+        document.getElementById('btn-export').addEventListener('click', () => {
+            const data = calculate();
+            const formatCurrency = (val) => Math.round(val).toString();
+            const formatPercent = (val) => val.toFixed(1) + '%';
+
+            const headers = ['Category', 'Line Item', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'];
+            const rows = [
+                ['AUDITED SCENARIO SETTINGS', 'Growth Multiplier', `${growthMultiplier}%`, '', '', '', ''],
+                ['AUDITED SCENARIO SETTINGS', 'Mesh Node Topology Enabled', meshKitEnabled ? 'YES' : 'NO', '', '', '', ''],
+                ['AUDITED SCENARIO SETTINGS', 'Annual Customer Churn Rate', `${annualChurn}%`, '', '', '', ''],
+                ['AUDITED SCENARIO SETTINGS', 'Master Anchor Retail ASP', `£${hardwarePrice}`, '', '', '', ''],
+                ['AUDITED SCENARIO SETTINGS', 'SaaS Monthly ARPU Tier', `£${saasPrice}/mo`, '', '', '', ''],
+                [],
+                ['REVENUES', 'Hardware Net Revenue (£)', ...data.hardwareRevenue.map(formatCurrency)],
+                ['REVENUES', 'SaaS Predictive Subscriptions (£)', ...data.saasRevenue.map(formatCurrency)],
+                ['REVENUES', 'TOTAL GROSS REVENUE (£)', ...data.totalRevenue.map(formatCurrency)],
+                [],
+                ['YIELD ANALYSIS', 'EBITDA CASH FLOW (£)', ...data.ebitda.map(formatCurrency)],
+                ['YIELD ANALYSIS', 'EBITDA Margin (%)', ...data.grossMarginPercent.map(formatPercent)]
+            ];
+
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += headers.join(",") + "\n";
+            rows.forEach(row => {
+                csvContent += row.map(val => `"${String(val).replace(/"/g, '""')}"`).join(",") + "\n";
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `LifeMetric_Strategic_5Yr_Model_${annualChurn}pct_churn.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+        window.onload = render;
+    </script>
+</body>
+</html>
